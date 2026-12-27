@@ -1,0 +1,312 @@
+/* Survey route and guided Mars experiment */
+#landing [hidden]{display:none!important}
+#landing .exp-route{position:absolute;left:max(6.6%, (100% - 1360px)/2);bottom:calc(4.7% - 8px);color:#fff6da;gap:14px;font-size:15px;text-shadow:0 2px 6px #29150c}
+#landing .exp-route:focus-visible{outline-color:#fff6da}
+#landing .exp-route>svg{width:18px}
+#landing .exp-route:hover svg{transform:translateY(3px)}
+#landing .exp-dots{display:flex;align-items:center;gap:10px;position:relative;isolation:isolate}
+#landing .exp-dots:before{content:'';position:absolute;inset:calc(50% - .5px) 2px auto;height:1px;background:#ffecc6aa;z-index:-1}
+#landing .exp-dots i{width:10px;height:10px;background:#402d20;border:1.6px solid #fff2ce;border-radius:50%}
+#landing .exp-dots .now{background:#ffda64;border-color:#ffda64;box-shadow:0 0 0 4px #ffda6438}
+#landing .exp-dots .done{background:#99eaba;border-color:#99eaba}
+#landing #cover:after{content:'';position:absolute;z-index:-1;pointer-events:none;inset:auto 0 0;height:18%;background:linear-gradient(transparent,rgba(41,18,8,.64))}
+#landing .exp-bar,#landing .exp-atlas-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#landing .exp-bar button{color:#ffdf80;min-height:36px;font-size:14px;margin:-6px 0}
+#landing .exp-bar button:hover{text-decoration:underline;text-underline-offset:4px}
+#landing .exp-bar svg{width:18px}
+#landing .exp-skill,#landing .exp-best,#landing #expStatus{color:#803516;font:400 14px/1.45 var(--mono);letter-spacing:-.02em}
+#landing .exp-skill{margin:0 0 4px}
+#landing #expStatus,#landing .exp-best{color:#416157}
+#landing .exp-best{margin-top:7px}
+#landing .lp-choice[aria-pressed=true]{color:#166344}
+#landing .lp-world-detail .lp-text-link{color:#13533f}
+#landing .lp-world-detail .lp-text-link:hover{text-decoration:underline;text-underline-offset:4px}
+#landing .lp-nav{gap:clamp(18px,2.1vw,36px)}
+#landing .lp-demo-actions{gap:8px 17px;flex-wrap:wrap}
+#landing #demoMessage button{font-size:14px;margin-left:0}
+#landing #demoMessage button[data-play-world]{padding:10px 13px}
+#landing .lp-matrix i{border-radius:1.7px}
+#landing .lp-matrix i.lp-mark-new{transform:rotate(45deg) scale(.91)}
+#landing .lp-matrix i.lp-mark-wrong{background:transparent;box-shadow:inset 0 0 0 1.6px #796b4b}
+#landing .lp-legend span:before{content:'';display:inline-block;background:currentColor;width:.6em;aspect-ratio:1;margin-right:5px;border-radius:1px}
+#landing .lp-legend span:nth-child(2):before{transform:rotate(45deg)}
+#landing .lp-legend span:nth-child(3):before{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+#landing .lp-legend span:nth-child(4):before{background:#b4c5b1}
+#landing .lp-legend span{font-size:clamp(11.5px,.92vw,15px)}
+#landing :is(.lp-primary,.ft-go,.sim-switches button,#simRun,.ft-option):active{transform:scale(.982)}
+#landing .lp-menu{margin-left:0}
+#landing #flight{width:min(870px,94vw);max-width:94vw;max-height:93dvh;padding:0;border:0;border-radius:13px;
+ background:#faf8ec;color:var(--lp-ink);box-shadow:0 28px 80px #102e2450;overflow:auto;overscroll-behavior:contain;
+ font:550 16px/1.48 var(--lp-font);letter-spacing:-.015em;--rule:#c5d0bf;--wash:#efefe0;--accent:#953816}
+#flight::backdrop{background:#041a22db;backdrop-filter:blur(5px)}
+body:has(#flight[open]){overflow:hidden}
+#landing #flight b{color:inherit;font-weight:780}
+#landing #flight svg{width:20px;height:20px;flex:none}
+#landing #flight .ft-top{height:53px;padding:0 13px 0 28px;display:flex;justify-content:space-between;align-items:center;background:#092930;color:#fff8e4;border-bottom:1px solid #ffffff24;position:sticky;top:0;z-index:2}
+#landing #flight .ft-top span{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:780}
+#landing #flight .ft-top span svg{color:#ffda64}
+#landing #flight #ftClose{width:44px;border-radius:50%}
+#landing #flight #ftClose:hover{background:#214950}
+#landing #flight :is(#ftClose,.ft-launch .ft-go):focus-visible{outline:2px solid #fff8df;outline-offset:1px}
+#landing #flight :is(.ft-receipt,.ft-action) button{scroll-margin-block:63px 9px;margin:0}
+#landing #flight .ft-sky{min-height:348px;padding:37px 4.5% 0;background-color:#fee3b4;background-size:cover;background-position:50% 40%}
+#landing #flight .ft-eyebrow{font:400 13px/1.3 var(--mono);letter-spacing:.025em;text-transform:uppercase}
+#landing #flight .ft-sky .ft-eyebrow{display:flex;align-items:center;gap:8px;color:#823d1f}
+#landing #flight h2{font-size:clamp(27px,3vw,39px);line-height:1.06;font-weight:800;letter-spacing:-.05em;outline:none}
+#landing #flight .ft-sky h2{margin:13px 0;width:46%;font-size:clamp(35px,5.5vw,62px);line-height:.98;color:#0b3134}
+#landing #flight .ft-sky p b{white-space:nowrap}
+#landing #flight .ft-sky p{max-width:45%;font-size:17px;line-height:1.42;font-weight:620;color:#153332}
+#landing #flight .ft-mission{padding:24px 4.5% 26px}
+#landing #flight .ft-mission p,#landing #flight .ft-details p{max-width:none;margin:0}
+#landing #flight .ft-acts{display:flex;gap:8px 20px;flex-wrap:wrap;align-items:center;margin-top:17px}
+#landing #flight .ft-acts span{font-size:14px;color:#46584d}
+#landing #flight .ft-go,#landing #flight .ft-next{background:var(--lp-ink);color:#fff8df;border-radius:6px;padding:12px 19px;font-size:16px}
+#landing #flight .ft-next{margin-left:auto}
+#landing #flight .ft-go:hover,#landing #flight .ft-next:hover{background:#236447}
+#landing #flight .ft-launch{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;color:#fff8df;background:#092930}
+#landing #flight .ft-goals{display:grid;gap:9px}
+#landing #flight .ft-goals p{display:flex;gap:11px;align-items:flex-start;font-size:16px;font-weight:550;line-height:1.4}
+#landing #flight .ft-goals svg{color:#ffda64;margin-top:1px}
+#landing #flight .ft-launch .ft-acts{display:grid;gap:9px;justify-items:stretch;margin:0}
+#landing #flight .ft-launch .ft-acts span{font-size:12px;color:#cde0d8;text-align:center}
+#landing #flight .ft-launch .ft-go,#landing #flight .ft-success .ft-go{color:#082c32;background:#ffda64;box-shadow:0 3px 0 #c89737;gap:16px;font-weight:800}
+#landing #flight .ft-launch .ft-go:hover,#landing #flight .ft-success .ft-go:hover{background:#ffe488}
+#landing #flight :is(.ft-launch,.ft-success) .ft-go:hover svg{transform:translateX(3px)}
+#landing #flight .ft-pending{padding:58px 25px;text-align:center}
+#landing #flight .ft-pending :is(h2,.lp-working){text-align:center}
+#landing #flight .lp-working{margin:23px 0}
+#landing #flight .ft-line{font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#landing #flight .ft-line:hover{color:var(--accent)}
+#landing #flight .ft-lesson{display:grid;grid-template-columns: minmax(0, .88fr) minmax(0,1.12fr)}
+#landing #flight .ft-stats{color:#fff8dd;background:radial-gradient(ellipse at 98% 4%,#185359 0%,transparent 68%),#092930;padding:32px 28px 24px;display:flex;flex-direction:column;justify-content:center}
+#landing #flight .ft-stats .ft-eyebrow{position:relative;color:#cce6df}
+#landing #flight .ft-success .ft-stats{background:radial-gradient(ellipse at 90% 9%,#206566,transparent 58%),linear-gradient(160deg,#092930 30%,#103a3d)}
+#landing #flight .ft-success .ft-patch{position:absolute;right:-5px;top:-19px;width:clamp(66px,7vw,87px);height:auto;pointer-events:none}
+#landing #flight .ft-stats strong{color:#ffda64;font-size:clamp(45px,5.4vw,70px);font-weight:770;letter-spacing:-.065em;line-height:1.17;margin:12px 0 0}
+#landing #flight .ft-stats>span{font-size:15px;font-weight:710}
+#landing #flight .ft-stats .ft-delta{font-size:14px;line-height:1.43;color:#c9e7d2;margin:11px 0}
+#landing #flight .ft-stats .pw-panel{padding-top:17px;margin-top:11px;border-top:1px solid #ffffff47}
+#landing #flight .pw-gauge strong{font:400 16px/1.3 var(--mono);letter-spacing:-.03em;color:var(--meter);margin:0 0 0 auto}
+#landing #flight .pw-gauge svg{width:15px}
+#landing #flight .pw-gauge>div{font-size:13px}
+#landing #flight .pw-meters{gap:15px}
+#landing #flight .pw-line{min-height:0;font-size:13.5px}
+#landing #flight .ft-action{padding:26px 30px}
+#landing #flight .ft-action p,#landing #flight .ft-details h2+p{margin:10px 0 18px;font-size:15px}
+#landing #flight .ft-action .ft-option{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 14px;width:100%;border:1px solid #a2b3a5;border-radius:7px;text-align:left;margin-top:10px;background:#fffef6}
+#landing #flight .ft-option>svg:first-child{width:26px;height:26px;color:#22645b}
+#landing #flight .ft-option>span{flex:1}
+#landing #flight .ft-option:hover{background:#ffedab;border-color:#a47e23}
+#landing #flight .ft-option span{display:block;font-weight:540;font-size:14px}
+#landing #flight .ft-option b{font-size:16px}
+#landing #flight .ft-option small{font:400 12.5px/1.4 var(--mono);color:#415e4f;margin-top:4px}
+#landing #flight .ft-receipt .ft-next{margin-left:auto}
+#landing #flight .ft-receipt,#landing #flight .ft-details{padding:23px 28px 20px;border-top:1px solid var(--rule)}
+#landing #flight .ft-receipt h3{margin:0 0 9px;font:780 18px/1.25 var(--lp-font);letter-spacing:-.03em}
+#landing #flight .ft-scroll{overflow:auto}
+#landing #flight table{border-collapse:collapse;min-width:465px;width:100%;font-size:14px;margin:0;background:none;color:var(--lp-ink);border:0}
+#landing #flight tr,#landing #flight :is(th,td){background:none;color:inherit}
+#landing #flight :is(th,td){font:600 14px/1.35 var(--lp-font);text-align:right;padding:8px 7px;border:0;border-bottom:1px solid var(--rule);vertical-align:middle}
+#landing #flight th{font-weight:800}
+#landing #flight thead th{color:#425a4f;font-size:13px}
+#landing #flight :is(th,td):nth-child(-n+2){text-align:left}
+#landing #flight small{display:block;color:#465c50;font:540 13px/1.3 var(--lp-font)}
+#landing #flight .ft-active{background:#eaefdc}
+#landing #flight .ft-active td{font-weight:740}
+#landing #flight .ft-bad{color:#a53614!important}
+#landing #flight .ft-good{color:#0a6a47!important}
+#landing #flight .ft-details{border:0;font-variant-numeric:tabular-nums}
+#landing #flight .ft-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+#landing #flight .ft-heading h2+p{margin:7px 0 0;color:#415c51}
+#landing #flight .ft-score{text-align:right;flex:none}
+#landing #flight .ft-score span{display:inline-flex;align-items:center;gap:9px;font-size:19px;color:#506659;letter-spacing:-.04em}
+#landing #flight .ft-score strong{color:var(--lp-ink);font:800 30px/1.2 var(--lp-font);letter-spacing:-.05em}
+#landing #flight .ft-score small{margin-top:3px;font-weight:650}
+#landing #flight .ft-details tbody tr:last-child{background:#e8eee1}
+#landing #flight .ft-details tbody tr:last-child td{font-weight:780}
+#landing #flight .ft-details tbody tr:last-child th{box-shadow:inset 3px 0 #236447;padding-left:10px}
+#landing #flight .ft-details :is(button,select){margin:0;scroll-margin-block:65px 16px}
+#landing #flight .ft-details :is(button,select):focus-visible{outline:3px solid #a03717;outline-offset:2px}
+#landing #flight .ft-details .ft-next{margin-left:auto}
+#landing #flight .ft-help{font-size:13px;color:#465e51;margin-top:9px!important}
+#landing #flight .ft-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:20px 0 0}
+#landing #flight .ft-tabs button{font-size:14px;min-height:44px;background:#e6ecdd;border:1px solid transparent;border-radius:6px;gap:8px;padding:5px}
+#landing #flight .ft-tabs i{width:9px;height:9px;border-radius:1.5px;flex:none;background:#718d7a}
+#landing #flight .ft-tabs [data-filter=introduced] i{background:#ba411c;transform:rotate(45deg)}
+#landing #flight .ft-tabs [data-filter=fixed] i{background:#136043}
+#landing #flight .ft-tabs [data-filter=missed] i{background:transparent;border:2px solid #796b4b}
+#landing #flight .ft-tabs [aria-pressed=true]:is([data-filter=both],[data-filter=fixed]) i{background:#ace7bd}
+#landing #flight .ft-tabs [aria-pressed=true][data-filter=introduced] i{background:#ff9367}
+#landing #flight .ft-tabs [aria-pressed=true][data-filter=missed] i{border-color:#ffda64}
+#landing #flight .ft-tabs b{font:400 14px/1.25 var(--mono);color:inherit}
+#landing #flight .ft-tabs button:hover:enabled{border-color:var(--lp-ink)}
+#landing #flight .ft-tabs [aria-pressed=true]{background:var(--lp-forest);color:#fff5da}
+#landing #flight .ft-tabs [aria-pressed=true] b{color:#ffda64}
+#landing #flight .ft-tabs button:disabled{opacity:.55}
+#landing #flight #ftCase{display:grid;grid-template-columns:206px minmax(0,1fr);gap:26px;align-items:center;padding:16px 0;border-bottom:1px solid var(--rule)}
+#landing #flight #ftCase label{display:block;font-size:14px;font-weight:710}
+#landing #flight .ft-position{display:flex;align-items:baseline;justify-content:space-between;gap:5px;margin-bottom:8px}
+#landing #flight #ftIndex{font:400 12.5px/1.3 var(--mono)}
+#landing #flight .ft-controls{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:5px}
+#landing #flight .ft-controls :is(select,button){border:1px solid #879f8a;border-radius:6px;background:#fffdf2;color:var(--lp-ink);width:100%;height:44px;min-width:0;margin:0}
+#landing #flight .ft-controls select{font:400 16px var(--mono);padding:4px 8px;cursor:pointer;text-align:center}
+#landing #flight .ft-controls button[aria-disabled=true]{cursor:default;border-color:var(--rule);background:none;color:#7a8b7d}
+#landing #flight .ft-controls button[aria-disabled=false]:hover{border-color:#8f7323;background:#ffedab}
+#landing #flight .ft-controls [data-ft=prev] svg{transform:rotate(180deg)}
+#landing #flight .ft-a11y{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#landing #flight #ftReading{display:flex;align-items:center;gap:20px;min-height:98px}
+#landing #flight #ftReading img{width:92px;height:auto;flex:none}
+@media(prefers-reduced-motion:reduce){#landing #flight .ft-details :is(button,svg,select){transition:none}}
+@media(forced-colors:active){
+  #landing #flight .ft-tabs button[aria-pressed=true]{border:2px solid Highlight}
+  #landing #flight .ft-controls button[aria-disabled=true]{color:GrayText}
+}
+#landing #flight .ft-summary{padding:12px 0 0;border-top:1px solid var(--rule);font-size:16px}
+#landing #flight .ft-summary b{display:flex;gap:6px 19px;flex-wrap:wrap}
+#landing #flight .ft-summary b span{display:inline-flex;align-items:center;gap:7px;color:#136043}
+#landing #flight .ft-summary b span+span{color:#a53614}
+#landing #flight .ft-summary b span:before{content:'';width:9px;height:9px;background:currentColor;border-radius:1px}
+#landing #flight .ft-summary b span+span:before{transform:rotate(45deg)}
+#landing #flight .ft-summary small{display:block;margin-top:5px;font-size:14px;line-height:1.45}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.quiet) #landing #flight .ft-success .ft-patch{animation:ft-arrive .42s .07s cubic-bezier(.15,.83,.3,1.3) backwards}
+  @keyframes ft-arrive{from{transform:rotate(-18deg) scale(.6);opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){
+  #landing #flight :is(.ft-launch,.ft-success) .ft-go:hover svg{transform:none}
+  #landing #flight :is(button,svg){transition:none}
+}
+#landing #flight .ft-call{display:flex;gap:10px 26px;flex-wrap:wrap;font-size:13px}
+#landing #flight .ft-call b{display:flex;gap:4px;font-size:17px;align-items:center}
+#landing #flight #ftReading p{margin:6px 0;font-size:14px}
+#landing #flight .ft-back svg{transform:rotate(180deg)}
+@media(max-width:1000px){
+  #landing .lp-nav{gap:16px}
+  #landing #flight .ft-sky{min-height:38vw;padding-top:3vw}
+  #landing #flight .ft-sky p{font-size:15px}
+  #landing .exp-route{left:5.5%;font-size:14px}
+  #landing .lp-legend{display:grid;grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:761px) and (max-width:890px){
+  #landing .lp-nav button,#landing .lp-nav a{font-size:13px}
+  #landing .lp-top{gap:15px}
+  #landing .lp-full{padding:0 10px;font-size:13px}
+  #landing #flight .ft-stats{padding:23px 17px}
+  #landing #flight .ft-action{padding:23px}
+  #landing #flight .ft-option>svg:first-child{display:none}
+  #landing #flight .ft-success .ft-patch{width:66px;top:-15px}
+}
+@media(min-width:761px){
+  #landing #flight .ft-action{display:flex;flex-direction:column;justify-content:center}
+  #landing #flight .ft-success .ft-action p{margin-bottom:20px}
+  #landing #flight .ft-success .ft-summary{padding-top:17px}
+  #landing #flight .ft-success .ft-acts{margin-top:24px}
+}
+@media(max-width:760px){
+  #landing .lp-nav{gap:0}
+  #landing .lp-nav button + button{border-top:1px solid #1d392c33}
+  #landing .exp-dots{display:none}
+  #landing .exp-route{bottom:7px;font-size:13px;gap:4px}
+  #landing .exp-route>svg{width:15px}
+  #landing #flight{width:min(560px,96vw);max-width:96vw;max-height:95dvh}
+  #landing #flight .ft-top{height:49px;padding:0 6px 0 16px}
+  #landing #flight .ft-sky{padding:20px 19px 0;min-height:265px;background-position:45% bottom;background-size:cover}
+  #landing #flight .ft-sky p{font-size:14px;max-width:47%}
+  #landing #flight .ft-sky h2{font-size:33px;max-width:55%}
+  #landing #flight .ft-sky .ft-eyebrow{font-size:11px}
+  #landing #flight .ft-launch{display:grid;justify-content:stretch;gap:15px;padding:20px}
+  #landing #flight .ft-goals{gap:7px}
+  #landing #flight .ft-goals p{font-size:15px}
+  #landing #flight .ft-launch .ft-acts{display:flex;justify-content:space-between;gap:12px}
+  #landing #flight .ft-launch .ft-acts span{font-size:12.5px}
+  #landing #flight .ft-success .ft-patch{position:static;width:32px}
+  #landing #flight .ft-success .ft-eyebrow{display:flex;align-items:center;gap:6px}
+  #landing #flight .ft-lesson{display:block}
+  #landing #flight .ft-stats{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:13px;padding:17px 19px 14px}
+  #landing #flight .ft-stats>strong{grid-column:1;grid-row:2;margin:2px 0;font-size:38px}
+  #landing #flight .ft-stats .ft-eyebrow{font-size:11.5px}
+  #landing #flight .ft-stats>span{grid-row:3;grid-column:1;font-size:12px}
+  #landing #flight .ft-stats .ft-delta{grid-column:2;grid-row:1/4;font-size:13px;text-align:right}
+  #landing #flight .ft-stats .pw-panel{grid-column:1/-1;padding-top:9px;margin-top:12px}
+  #landing #flight .ft-action,#landing #flight .ft-receipt,#landing #flight .ft-details{padding:18px}
+  #landing #flight .ft-acts{gap:5px 15px}
+  #landing #flight .ft-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #landing #flight #ftCase{grid-template-columns:minmax(0,1fr);gap:15px}
+  #landing #flight .ft-pick{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  #landing #flight .ft-position{display:block;margin:0}
+  #landing #flight .ft-controls{width:198px}
+  #landing #flight #ftReading{gap:12px;align-items:start;min-height:88px}
+  #landing #flight #ftReading img{width:60px}
+  #landing #flight .ft-call{gap:6px 12px}
+  #landing #flight .ft-call b{font-size:14px}
+  #landing #flight .ft-call svg{width:14px}
+  #landing #flight .ft-next{margin:0}
+  #landing #flight .ft-details .ft-next{margin:0}
+  #landing #flight .ft-action .ft-option{margin-top:8px}
+  #landing #flight .ft-action p{margin:7px 0 12px}
+}
+@media(max-width:545px){
+  #landing #flight .ft-heading{display:block;margin-bottom:9px}
+  #landing #flight .ft-heading h2+p{font-size:14px;margin-top:5px}
+  #landing #flight .ft-score{display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between;align-items:center;margin-top:9px}
+  #landing #flight .ft-score span{font-size:17px;gap:6px}
+  #landing #flight .ft-score strong{font-size:23px}
+  #landing #flight .ft-score small{font-size:12px}
+  #landing #flight .ft-tabs button{gap:6px;font-size:13.5px}
+  #landing #flight #ftReading{gap:8px}
+  #landing #flight #ftReading img{width:54px}
+  #landing #flight #ftReading p{margin:5px 0 0}
+  #landing #flight .ft-call{justify-content:space-between;gap:6px}
+  #landing #flight .ft-call b{gap:1px}
+  #landing #flight .ft-call b svg{width:16px;height:16px}
+  #landing #flight #ftCase{gap:11px;padding:12px 0}
+  #landing #flight .ft-sky{padding:21px 19px 40vw;position:relative;background:none;background-color:#ffe6bb;isolation:isolate}
+  #landing #flight .ft-sky h2,#landing #flight .ft-sky p{max-width:100%;width:100%}
+  #landing #flight .ft-sky h2{margin-block:9px;font-size:clamp(32px,9vw,45px)}
+  #landing #flight .ft-launch .ft-acts{display:grid;gap:8px;justify-content:stretch}
+  #landing #flight .ft-launch{padding:17px 19px}
+  #landing #flight .ft-action .ft-option{padding:9px 11px;gap:8px}
+  #landing #flight .ft-option>svg:first-child{display:none}
+  #landing #flight .ft-summary{font-size:15px;padding-top:10px}
+  #landing #flight .ft-action .ft-acts{margin-top:13px}
+  #landing #flight .ft-success .ft-go{width:100%}
+  #landing #flight .ft-success .ft-line{margin-inline:auto}
+  #landing #flight .ft-sky:after{content:'';position:absolute;inset:auto 0 0;height:47vw;background-size:cover;background-position:center bottom;z-index:-1;mask-image:linear-gradient(transparent,#101010 25%)}
+  #landing #flight .ft-details table{min-width:0}
+  #landing #flight .ft-details thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+  #landing #flight .ft-details tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding:6px 0;border-top:1px solid var(--rule)}
+  #landing #flight .ft-details :is(th,td){font-size:13px;border:0;text-align:left;padding:3px 4px}
+  #landing #flight .ft-details th{grid-column:1}
+  #landing #flight .ft-details td:nth-child(2){grid-column:2/-1}
+  #landing #flight .ft-details td[data-title]:before{content:attr(data-title);font-weight:770;display:block;font-size:12px}
+  #landing #flight .ft-details tbody{display:block}
+  #landing #flight .ft-details table{display:block}
+  #landing #flight .ft-details .ft-help{margin-top:5px!important}
+  #landing #flight .ft-details .ft-tabs{margin-top:11px}
+  #landing #flight .ft-mission p{font-size:15px}
+  #landing #flight .ft-receipt table{min-width:0}
+  #landing #flight .ft-receipt :is(th,td){font-size:12px;padding:7px 3px}
+  #landing #flight .ft-receipt :is(th,td):first-child{display:none}
+  #landing #flight .ft-receipt td:nth-child(2){overflow-wrap:anywhere}
+  #landing #flight .ft-receipt table{table-layout:auto}
+}
+@media(max-width:375px){
+  #landing #flight .ft-pick,#landing #flight .ft-score{display:block;text-align:left}
+  #landing #flight .ft-position{display:flex;margin-bottom:5px}
+  #landing #flight .ft-controls{width:100%}
+  #landing #flight .ft-tabs button{gap:5px;font-size:13px}
+}
+@media(max-width:360px){
+  #landing #flight .ft-stats{padding:13px}
+  #landing #flight .ft-stats .ft-delta{font-size:12px}
+  #landing #flight .ft-receipt,#landing #flight .ft-action,#landing #flight .ft-details{padding:14px}
+  #landing #flight .pw-gauge svg{display:none}
+  #landing #flight .ft-launch{padding:15px}
+  #landing #flight .ft-goals p{font-size:14px;gap:7px}
+  #landing #flight .ft-sky{padding:16px 15px 38vw}
+  #landing #flight .ft-action p{font-size:14px}
+  #landing #flight .ft-action h2{font-size:24px}
+  #landing #flight .ft-action .ft-option{padding:8px 10px}
+  #landing #flight .ft-option span{font-size:13px}
+  #landing .lp-caption{font-size:11.5px}
+}

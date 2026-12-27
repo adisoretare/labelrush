@@ -1,0 +1,23 @@
+Label Rush · browser runtime
+
+The runtime consists of unmodified files from the Pyodide 0.27.7 release.
+Pyodide is distributed under the Mozilla Public License 2.0. Its source and
+build instructions are available at https://github.com/pyodide/pyodide/tree/0.27.7
+and its release files at https://cdn.jsdelivr.net/pyodide/v0.27.7/full/.
+
+Included license texts
+
+- Pyodide.txt · Pyodide 0.27.7
+- Python.txt · CPython 3.12.7 · https://github.com/python/cpython/tree/v3.12.7
+- Emscripten.txt · Emscripten 3.1.58 · https://github.com/emscripten-core/emscripten/tree/3.1.58
+- OpenBLAS.txt · OpenBLAS 0.3.26 · https://github.com/OpenMathLib/OpenBLAS/tree/v0.3.26
+- LAPACK.txt · LAPACK · https://github.com/Reference-LAPACK/lapack/tree/v3.12.0
+
+The following wheels retain their upstream license texts. Open each wheel
+as a ZIP archive to find the indicated files and additional bundled notices.
+
+- joblib 1.4.0 · joblib-1.4.0.dist-info/licenses/LICENSE.txt
+- NumPy 2.0.2 · numpy-2.0.2.dist-info/LICENSE.txt
+- scikit-learn 1.6.1 · scikit_learn-1.6.1.dist-info/COPYING
+- SciPy 1.14.1 · scipy-1.14.1.dist-info/LICENSE.txt
+- threadpoolctl 3.5.0 · threadpoolctl-3.5.0.dist-info/LICENSE

@@ -1,0 +1,213 @@
+/* Five playable title scenes. The pitch stays live text at every size. */
+#landing #cover {
+  --night:#052328;
+  --accent:#ffcf56;
+  --paper:#fff6e3;
+  --frame:min(88%,1580px);
+  --rail:clamp(112px,9vw,162px);
+  background:var(--night);
+  color:var(--paper);
+  min-height:100svh;display:flex;flex-direction:column;
+  padding:0;
+}
+#landing #cover[data-world=ocean] {--accent:#70efdf;--night:#071f2b}
+#landing #cover[data-world=forest] {--accent:#c6eb85;--night:#0c2821}
+#landing #cover[data-world=factory] {--accent:#ffad54;--night:#0c202a}
+#landing #cover[data-world=lunar] {--accent:#c8b9ff;--night:#10192d}
+#landing #cover:after {display:none}
+#landing #cover .lp-width {width:var(--frame)}
+#landing .hr-view {position:relative;isolation:isolate;display:flex;flex:1;flex-direction:column;min-height:max(425px,calc(100svh - var(--rail)));overflow:clip;touch-action:pan-y pinch-zoom}
+#landing .hr-land {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#landing .hr-art {
+  position:absolute;inset:0;opacity:0;
+  background-repeat:no-repeat;background-size:100% auto;background-position:right bottom;
+  mask-image:linear-gradient(to bottom,transparent 6.5%,black 20%);
+}
+#landing #cover .hr-art.lp-illustration {
+  inset:0;height:auto;z-index:auto;
+  animation:none;
+  background:var(--view-mars) right bottom / 100% auto no-repeat;
+  mask-image:linear-gradient(to bottom,transparent 5%,black 10%);
+}
+#landing .hr-art[data-scene=ocean] {background-image:var(--view-ocean)}
+#landing .hr-art[data-scene=forest] {background-image:var(--view-forest)}
+#landing .hr-art[data-scene=factory] {background-image:var(--view-factory)}
+#landing .hr-art[data-scene=lunar] {background-image:var(--view-lunar)}
+#landing .hr-art[data-active] {opacity:1}
+#landing .hr-land:after {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,#00171d98,transparent 18%,transparent 72%,#03181bbb),
+    linear-gradient(90deg,rgba(0,22,25,.5),rgba(0,22,25,.21) 36%,transparent 58%);
+}
+
+#landing #cover .lp-top {height:clamp(72px,6.45vw,114px);border-bottom:1px solid #fff4d529}
+#landing #cover .lp-mark {display:inline-flex;align-items:center;font-size:clamp(24px,2.1vw,38px);letter-spacing:-.06em;gap:.32em}
+#landing #cover .lp-mark svg {color:var(--accent)}
+#landing #cover .lp-pitch {padding-top:clamp(24px,min(7.5vh,6vw),98px);max-width:60%;padding-bottom:24px}
+#landing #cover .exp-route {
+  position:static;color:var(--accent);display:flex;align-items:center;gap:14px;
+  font:500 clamp(13px,1.04vw,19px)/1.35 var(--mono);
+  text-transform:uppercase;letter-spacing:.085em;
+  margin:0 0 clamp(16px,1.6vw,32px);text-shadow:0 1px 5px #0515148c;
+}
+#landing #cover #expCount {display:inline-flex;align-items:center;gap:13px}
+#landing #cover #expCount:after {content:'';height:1px;width:clamp(23px,2.85vw,51px);background:currentColor;opacity:.76}
+#landing #cover #coverTitle {
+  font:800 clamp(44px,min(5.98vw,11.3vh),110px)/1.04 Manrope,sans-serif;
+  padding-bottom:.16em;margin-bottom:-.16em;letter-spacing:-.065em;word-spacing:.028em;white-space:nowrap;
+  text-shadow:0 2px 22px #04191f20;
+}
+#landing #coverTitle :is(span,em) {display:block}
+#landing #coverTitle em {font-style:normal;color:var(--accent)}
+#landing #cover .lp-pitch > #hrBrief {
+  color:#fff9eee8;letter-spacing:-.012em;font:555 clamp(16px,1.395vw,26px)/1.51 var(--lp-font);
+  margin-top:clamp(18px,1.7vw,32px);max-width:24em;text-wrap:pretty;min-height:3lh;
+  text-shadow:0 2px 7px #031b21;
+}
+#landing #cover .hr-prompt {
+  display:flex;align-items:center;gap:12px;margin-top:auto;padding-bottom:clamp(16px,2vw,34px);
+  color:#fff8df;text-shadow:0 2px 7px #001c20;font:750 clamp(17px,1.35vw,25px)/1.3 var(--lp-font);
+}
+#landing .hr-prompt svg {color:var(--accent);width:1.15em;height:1.15em}
+#landing .hr-band {background:#0b2528;border-top:1px solid #c9e6d642}
+#landing #hrTabs {display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#landing #hrTabs .hr-tab {
+  position:relative;display:flex;justify-content:center;align-items:center;
+  text-align:left;gap:clamp(10px,1vw,20px);min-height:calc(var(--rail) - 1px);
+  color:#fffaea;letter-spacing:-.025em;font:720 clamp(17px,1.42vw,26px)/1.2 var(--lp-font);
+}
+#landing #hrTabs .hr-tab + .hr-tab:before {
+  content:'';display:block;position:absolute;inset:23% auto 23% 0;width:1px;background:#d9ebd627;
+}
+#landing #hrTabs .hr-tab > svg:first-child {width:clamp(45px,4.7vw,85px);height:auto}
+#landing #hrTabs .hr-tab b {font-weight:770}
+#landing #hrTabs .hr-tab small {
+  display:block;margin-bottom:6px;font:400 clamp(12px,.94vw,17px)/1.21 var(--mono);
+  color:#bed1c9;letter-spacing:.02em;
+}
+#landing #hrTabs .hr-tab > svg:last-child {width:1em;height:1em;margin-left:.24em;opacity:.74}
+#landing #hrTabs .hr-tab[data-current] {color:var(--accent);background:#d2f3df0b}
+#landing #hrTabs .hr-tab[data-current] small {color:#f4f4e3}
+#landing #hrTabs .hr-tab[data-current]:after {
+  content:'';display:block;position:absolute;inset:-1px 0 auto;height:3px;background:var(--accent)
+}
+#landing #hrTabs .hr-tab:focus-visible {outline:3px solid var(--accent);outline-offset:-5px}
+#landing #hrTabs .hr-tab:hover {background:#ffffff12}
+#landing #hrTabs .hr-tab:hover svg:last-child {transform:translateX(3px);opacity:1}
+#landing #hrTabs .hr-tab:active svg:first-child {transform:scale(.96)}
+#landing #demo {background:#103433}
+#landing .lp-foot {background:#0b2528}
+#landing .lp-foot .lp-mark svg {color:#ffd563}
+#landing .practice-header {background:#faf9ef;border-bottom:1px solid #16372c33}
+#landing .practice-header .lp-top {height:clamp(62px,5vw,86px)}
+#landing .practice-header .lp-full {border:1px solid #8a9e97}
+#landing .practice-header #landingStatus {font-size:15px;margin-inline:auto;padding-bottom:10px}
+#mast .sv-lab {margin-left:auto;color:#17624f}
+#mast .sv-guide {margin-left:0}
+#mast .sv-guide svg {display:none}
+@media(min-width:761px) and (max-width:1100px){
+  #landing #cover {--frame:92%;--rail:106px}
+  #landing #cover .lp-top {height:70px}
+  #landing #cover .lp-pitch {max-width:65%;padding-top:clamp(26px,7vh,65px)}
+  #landing #cover #coverTitle {font-size:6.15vw}
+  #landing #cover .lp-pitch > #hrBrief {max-width:41vw;font-size:clamp(16px,1.7vw,19px)}
+  #landing #hrTabs .hr-tab {gap:9px;font-size:16px}
+  #landing #hrTabs .hr-tab > svg:first-child {width:45px}
+  #landing #hrTabs .hr-tab small {font-size:12px}
+  #landing .practice-header .lp-top {width:93%;gap:16px}
+  #landing .practice-header .lp-nav {gap:clamp(11px,1.6vw,20px)}
+  #landing .practice-header .lp-nav :is(button,a) {font-size:14px}
+}
+@media(max-width:980px){
+  #landing #hrTabs .hr-tab > svg:last-child {display:none}
+  #landing .practice-header .lp-full {height:40px;width:40px;padding:0}
+  #landing .practice-header .lp-full span {display:none}
+  #mast .sv-head {gap:11px}
+  #mast .sv-guide svg {display:block}
+  #mast .sv-guide span {display:none}
+  #mast .sv-guide {min-width:36px}
+}
+@media(min-width:761px) and (max-aspect-ratio:4/3){
+  #landing #cover .hr-art,#landing #cover .hr-art.lp-illustration {
+    inset:auto 0 0;height:min(83vw,74svh);background-size:auto 100%;
+    background-position:96% bottom;mask-image:linear-gradient(transparent 3%,black 27%)
+  }
+  #landing #cover #coverTitle {font-size:7vw}
+  #landing #cover .lp-pitch {max-width:72%;padding-top:6vh}
+  #landing #cover .lp-pitch > #hrBrief {max-width:21em}
+}
+@media(min-width:761px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:4/3){
+  #landing #cover #coverTitle {font-size:6.1vw}
+}
+@media(max-width:760px) {
+  #landing #cover {--frame:89%;--rail:clamp(92px,14svh,124px)}
+  #landing #cover .lp-top {height:clamp(52px,8.5svh,78px)}
+  #landing #cover .lp-mark {font-size:23px}
+  #landing #cover .lp-pitch {padding:clamp(19px,4.3svh,55px) 0 0;max-width:none}
+  #landing #cover .exp-route {gap:9px;font-size:clamp(11px,3vw,15px);margin-bottom:13px;letter-spacing:.05em}
+  #landing #cover #expCount {gap:9px}
+  #landing #cover #coverTitle {font-size:clamp(30px,min(10vw,8.2svh),72px);line-height:1.06}
+  #landing #cover .lp-pitch > #hrBrief {max-width:27em;margin-top:14px;font-size:clamp(15px,4vw,20px);line-height:1.46}
+  #landing #cover .hr-art,#landing #cover .hr-art.lp-illustration {
+    inset:auto 0 0;height:clamp(210px,min(104vw,54svh),540px);background-size:auto 100%;
+    background-position:97% bottom;mask-image:linear-gradient(transparent 2%,black 27%);
+  }
+  #landing .hr-land:after {background:linear-gradient(transparent 72%,#03181be0)}
+  #landing #cover .hr-prompt {padding-bottom:16px;font-size:16px;justify-content:center;gap:6px}
+  #landing #cover .hr-band .lp-width {width:97%}
+  #landing #hrTabs .hr-tab {flex-direction:column;gap:7px;font-size:clamp(13px,3.55vw,18px);text-align:center}
+  #landing #hrTabs .hr-tab small {display:none}
+  #landing #hrTabs .hr-tab[data-saved] small {display:block;font-size:10px;margin-bottom:2px;color:#ffdd83}
+  #landing #hrTabs .hr-tab > svg:first-child {width:clamp(40px,11.8vw,60px)}
+  #landing #hrTabs .hr-tab+.hr-tab:before {display:none}
+  #landing .practice-header .lp-full {border:0}
+  #mast .sv-lab svg {display:none}
+}
+@media(max-width:710px) {
+  #mast .sv-head {gap:0 9px}
+  #mast .sv-mission {grid-row:2;grid-column:1;min-width:0;text-align:left}
+  #mast .sv-lab {grid-row:2;grid-column:2/4;justify-self:end;margin:0 43px 0 0}
+  #mast .sv-guide {grid-row:2;grid-column:3;justify-self:end;min-width:37px}
+}
+@media(max-width:375px) {
+  #landing #cover .lp-mark {font-size:21px}
+  #landing #cover .lp-pitch {padding-top:18px}
+  #landing #cover .exp-route {font-size:11px;margin-bottom:9px}
+  #landing #cover .lp-pitch > #hrBrief {margin-top:11px;font-size:14px}
+  #landing #hrTabs .hr-tab {font-size:12px}
+  #mast .sv-lab, #mast .sv-mission {font-size:12px}
+}
+@media(max-width:760px) and (orientation:portrait) {
+  #landing #cover .hr-art[data-scene=ocean] {background-position:82% bottom}
+}
+@media(max-width:760px) and (max-height:690px) and (orientation:portrait){
+  #landing #cover .hr-art,#landing #cover .hr-art.lp-illustration {height:47svh;mask-image:linear-gradient(transparent 8%,black 39%)}
+}
+@media(max-width:760px) and (orientation:landscape) {
+  #landing #cover {--rail:85px}
+  #landing #cover .lp-pitch {padding-top:12px;max-width:58%}
+  #landing #cover #coverTitle {font-size:5.7vw}
+  #landing #cover .lp-pitch > #hrBrief {margin-top:8px;font-size:14px}
+  #landing #cover .hr-art,#landing #cover .hr-art.lp-illustration {height:100%;background-size:cover;background-position:76% bottom}
+  #landing #cover .hr-view {min-height:max(295px,calc(100svh - var(--rail)))}
+  #landing #cover .hr-prompt {justify-content:start;padding-bottom:8px;font-size:14px}
+  #landing #hrTabs .hr-tab > svg:first-child {width:43px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.quiet) #landing #cover .hr-art {transition:opacity .32s ease-out}
+  html:not(.quiet) #landing #cover .hr-art[data-active] {animation:hr-arrive .95s cubic-bezier(.15,.64,.34,1) both;transform-origin:75% 62%}
+  html:not(.quiet) #landing #hrTabs .hr-tab[data-current]:after {animation:hr-line .3s ease-out}
+}
+@keyframes hr-arrive {from{transform:scale(1.026)}to{transform:none}}
+@keyframes hr-line {from{transform:scaleX(.2)}to{transform:scaleX(1)}}
+
+#landing #hiveLink{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;font:700 16px var(--lp-font);color:var(--paper);text-underline-offset:4px}#landing #hiveLink[hidden]{display:none}#landing #hiveLink:not([hidden])+#newPlayer{margin-left:0}
+#landing #newPlayer{margin-left:auto;min-height:44px;padding:6px 10px;font:700 16px var(--lp-font);color:var(--paper);background:none;border:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#fff6e380;cursor:pointer}
+#newPlayerBox{border:0;border-radius:22px;padding:26px;width:min(480px,calc(100vw - 24px));background:#f8efd6;color:#0c2a27;font:600 17px/1.45 Manrope,sans-serif}
+#newPlayerBox::backdrop{background:#04100fcc}
+#newPlayerBox h2{font:800 28px/1.1 Manrope,sans-serif;letter-spacing:-.04em;margin:0 0 10px;color:inherit}
+#newPlayerBox p{margin:0 0 18px;color:inherit}
+#newPlayerBox div{display:flex;flex-wrap:wrap;gap:10px}
+#newPlayerBox button{min-height:50px;padding:8px 18px;border-radius:13px;border:0;font:800 17px Manrope,sans-serif;background:#0c2a271f;color:#0c2a27;cursor:pointer}
+#newPlayerBox button[value=clear]{background:#b9431f;color:#fff}
+#newPlayerBox button:focus-visible,#landing #newPlayer:focus-visible{outline:3px solid #ff9c52;outline-offset:3px}

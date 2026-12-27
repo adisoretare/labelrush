@@ -1,0 +1,541 @@
+/* One set of mission instruments, reused in the Mars simulator. */
+.pw-panel {
+  margin: 15px 0 0;
+}
+.pw-meters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 30px);
+  --gauge-gold: #ffda64;
+  --gauge-mint: #89e1ad;
+  --gauge-low: #ffa586;
+}
+.pw-gauge {
+  --meter: var(--gauge-gold);
+  min-width: 0;
+}
+.pw-gauge.pw-watts {
+  --meter: var(--gauge-mint);
+}
+.pw-gauge.pw-over {
+  --meter: var(--gauge-low);
+}
+.pw-gauge > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 700 14px/1.3 var(--title);
+}
+.pw-gauge svg {
+  color: var(--meter);
+}
+.pw-gauge strong {
+  font: 500 16px/1.3 var(--mono);
+  letter-spacing: -0.06em;
+  margin-left: auto;
+  color: var(--meter);
+  white-space: nowrap;
+}
+.pw-gauge strong span {
+  color: #dae6df;
+  font-size: 13px;
+  letter-spacing: -0.08em;
+}
+.pw-segments {
+  margin-top: 7px;
+  display: flex;
+  gap: 3px;
+}
+.pw-segments i {
+  display: block;
+  flex: 1;
+  background: #ffffff2e;
+  height: 10px;
+  border-radius: 1.75px;
+}
+.pw-segments .pw-on {
+  background: var(--meter);
+}
+.pw-segments .pw-extra {
+  background: repeating-linear-gradient(115deg, var(--meter) 0 2px, #ffffff40 2px 4px);
+}
+.pw-line,
+.pw-split {
+  margin-top: 10px;
+  color: #d4e5da;
+  font: 590 13px/1.48 var(--title);
+}
+.pw-split + .pw-line {
+  margin-top: 2px;
+}
+#plan .pw-warn,
+#plan .pw-warn small {
+  color: #ffb198;
+}
+#plan .pw-head,
+.pw-label,
+.pw-model {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#plan .pw-head h2 {
+  margin: 0;
+  font: 790 clamp(23px, 1.86vw, 30px)/1.1 var(--title);
+  letter-spacing: -0.045em;
+}
+#plan .pw-head span {
+  font-size: 13px;
+  color: var(--sun);
+  font-weight: 680;
+}
+#plan .pw-label,
+.pw-model span {
+  font-size: 15px;
+  font-weight: 760;
+}
+#plan .pw-label span {
+  color: #d4e5da;
+  font-weight: 550;
+  font-size: 13px;
+}
+#plan .pw-label {
+  margin-top: 17px;
+}
+#plan .pw-label + .sv-orders {
+  margin-top: 7px;
+}
+#plan .sv-sheet[data-view='shop'] .sv-order {
+  padding: 9px 0;
+}
+#plan .sv-sheet[data-view='shop'] .sv-order small {
+  margin-top: 0;
+}
+#plan .sv-sheet[data-view='shop'] .sv-packs {
+  margin: 8px 0 13px;
+}
+#plan .sv-pack,
+#plan .sv-packs small {
+  font-size: 13px;
+  margin: 1px 0;
+}
+#plan .sv-packs button[aria-pressed='true'] small {
+  color: var(--sun);
+}
+.pw-model select,
+#landing #demoModel {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1;
+  border: 1px solid #9db8a8;
+  background: var(--pine);
+  color: #fff8e4;
+  border-radius: 5px;
+  line-height: 1.35;
+  height: 39px;
+  padding: 0 6px;
+  font: 660 14px var(--title);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+#plan .pw-model select:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 3px;
+}
+#plan .pw-quote {
+  font-size: 14px;
+  text-align: right;
+  color: var(--sun);
+}
+#plan .sv-quote small,
+#plan .pw-quote small {
+  white-space: nowrap;
+}
+.pw-objective {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid #bdc9bc;
+  margin-top: 22px;
+  padding-top: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.pw-objective strong {
+  color: #943b1f;
+  font-weight: 770;
+}
+#plan .sv-sheet[data-view='shop'] .sv-end {
+  padding-top: 15px;
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  #plan .pw-label {
+    margin-top: 10px;
+  }
+  #plan .pw-panel {
+    margin-top: 12px;
+  }
+  #plan .sv-sheet[data-view='shop'] .sv-order {
+    padding: 7px 0;
+  }
+  #plan .sv-sheet[data-view='shop'] .sv-buys {
+    margin-top: 0;
+  }
+  #plan .sv-sheet[data-view='shop'] .sv-packs {
+    margin: 6px 0 11px;
+  }
+  #plan .sv-sheet[data-view='shop'] .sv-end {
+    padding-top: 10px;
+  }
+  #plan .pw-line {
+    margin-top: 7px;
+  }
+  #plan .sv-sheet[data-view='shop'] .sv-bill {
+    margin-bottom: 7px;
+  }
+  #plan .sv-sheet[data-view='shop'] .sv-links {
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 1150px) and (min-width: 901px), (max-width: 390px) {
+  .pw-gauge > div:first-child {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .pw-gauge strong {
+    font-size: 15px;
+  }
+  #plan .pw-gauge svg {
+    width: 15px;
+  }
+  #plan .sv-sheet[data-view='shop'] .sv-order {
+    gap: 7px;
+  }
+  .pw-gauge strong span {
+    font-size: 12px;
+  }
+  .pw-segments {
+    gap: 2px;
+  }
+  .pw-meters {
+    gap: 14px;
+  }
+  #plan .pw-head h2 {
+    font-size: 21px;
+  }
+  #plan .pw-head span {
+    font-size: 12px;
+  }
+  #plan .pw-model select {
+    font-size: 13px;
+  }
+}
+@media (max-width: 359px) {
+  #plan .pw-gauge svg {
+    display: none;
+  }
+  #plan .pw-head span {
+    display: none;
+  }
+  .pw-model {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pw-model select,
+  #landing #demoModel {
+    flex: auto;
+  }
+}
+
+/* Short practice challenge. Keep all adjustments together on a laptop. */
+#landing #demo {
+  padding-block: clamp(38px, 4vw, 86px);
+}
+#landing .lp-lab {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  gap: 7%;
+}
+#landing .lp-demo-copy h2 {
+  margin: 11px 0 15px;
+  font-size: clamp(32px, 3.35vw, 54px);
+}
+#landing .lp-demo-copy > p {
+  font-size: clamp(15px, 1.19vw, 19px);
+  line-height: 1.55;
+  max-width: 52ch;
+}
+#landing #demoChoices {
+  display: block;
+  margin: 20px 0 0;
+}
+#landing #demoChoices .pw-label {
+  font-size: 15px;
+  font-weight: 770;
+  margin: 15px 0 7px;
+}
+#landing #demoChoices .pw-label span {
+  color: #c5dcd0;
+  font-size: 14px;
+  font-weight: 555;
+}
+#landing #demoChoices .pw-model {
+  margin-top: 15px;
+  font-weight: 770;
+  font-size: 15px;
+  gap: 14px;
+}
+#landing #demoModel {
+  height: 42px;
+  font-size: 15px;
+  flex: 1;
+  background-color: var(--lp-forest);
+}
+#landing .sim-switches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+#landing #sampleSensors {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#landing #demoChoices .sim-switches button {
+  min-height: 57px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+  border-radius: 5px;
+  font-size: 15px;
+}
+#landing .sim-switches button small {
+  display: flex;
+  align-items: center;
+  font-weight: 570;
+  gap: 2px;
+  font-size: 13px;
+}
+#landing #demoChoices .sim-switches svg {
+  height: 13px;
+  width: 13px;
+}
+#landing #demoChoices .sim-go {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+#landing #demoChoices .sim-go button {
+  min-height: 46px;
+  font-size: 16px;
+  border: 0;
+}
+#landing #demoChoices #simRun {
+  flex: 1;
+  background: #ffda64;
+  color: var(--lp-ink);
+}
+#landing #demoChoices #simRun:enabled:hover {
+  background: #ffea9d;
+}
+#landing #demoChoices #simRun:disabled {
+  background: #bacaaf;
+  color: var(--lp-ink);
+  cursor: default;
+}
+#landing #demoChoices #simRun svg {
+  width: 20px;
+  height: 20px;
+}
+#landing .pw-line {
+  font-size: 14px;
+  color: #d4e5da;
+  min-height: 2.9em;
+}
+#landing .pw-line.pw-warn {
+  color: #ffb198;
+}
+#landing #demoMessage {
+  margin-top: 20px;
+  min-height: 6.5em;
+  color: #3b584c;
+  max-width: 100%;
+  font-size: clamp(14px, 1.1vw, 17px);
+}
+#landing #demoMessage b {
+  color: #153b31;
+  font-weight: 800;
+}
+#landing #demoMessage button {
+  color: #1b5445;
+}
+#landing #demoMessage button[data-play-world] {
+  background: #153b31;
+  color: #f8f6e8;
+}
+#landing #demoMessage button[data-play-world]:hover {
+  background: #306452;
+}
+#landing .lp-specimens {
+  scroll-margin: 20px;
+  justify-content: center;
+}
+#landing #demoResult small {
+  margin-top: 6px;
+  color: #546958;
+  font-size: 13px;
+}
+#landing .lp-sample img {
+  width: clamp(128px, 10.6vw, 180px);
+}
+@media (max-width: 1100px) {
+  #landing .lp-lab {
+    gap: 4%;
+  }
+  #landing #demoChoices .sim-switches button {
+    font-size: 14px;
+  }
+  #landing .lp-sample {
+    padding-inline: 0.7em;
+  }
+}
+@media (min-width: 761px) and (max-width: 910px) {
+  #landing .lp-lab {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  }
+  #landing #demoChoices .sim-switches button {
+    font-size: 13px;
+  }
+  #landing .sim-switches button small {
+    font-size: 12px;
+  }
+  #landing .lp-sample p {
+    display: block;
+    text-align: center;
+  }
+  #landing .lp-sample p b {
+    display: block;
+  }
+  #landing .lp-sample img {
+    max-width: 90%;
+  }
+  #landing .lp-score {
+    justify-content: center;
+  }
+  #landing #demoModel {
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  #landing .lp-lab {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  #landing .lp-demo-copy > p {
+    max-width: none;
+  }
+  #landing #demoChoices {
+    margin-top: 12px;
+  }
+  #landing #demoMessage {
+    min-height: auto;
+  }
+  #landing .pw-line {
+    min-height: 0;
+  }
+  #landing .lp-specimens {
+    padding: 21px;
+  }
+}
+@media (max-width: 400px) {
+  #landing #demoChoices .sim-switches button {
+    font-size: 13px;
+  }
+  #landing .sim-switches,
+  #landing #sampleSensors {
+    gap: 5px;
+  }
+  #landing .sim-switches button small {
+    font-size: 12px;
+  }
+  #landing #demoChoices .sim-switches svg {
+    width: 10px;
+  }
+  #landing #demoModel {
+    font-size: 13px;
+  }
+  #landing #demoChoices .pw-model {
+    gap: 7px;
+    font-size: 14px;
+  }
+  #landing #demoChoices .sim-go button {
+    padding-inline: 10px;
+  }
+  #landing .lp-instrument {
+    font-size: 14px;
+  }
+  #landing .lp-demo-copy h2 {
+    font-size: 30px;
+  }
+}
+
+#landing .sim-switches button small {
+  color: inherit;
+}
+#landing .sim-switches button[aria-pressed='false'] small {
+  color: #d9ebe1;
+}
+#landing #demoResult small {
+  color: #41594a;
+}
+#landing #demoChoices .sim-go button {
+  flex: none;
+  max-width: none;
+}
+#landing .lp-lab {
+  align-items: start;
+}
+#landing .lp-specimens {
+  align-self: stretch;
+}
+#landing .lp-specimens #demoMessage {
+  min-height: 0;
+}
+#landing .lp-pair {
+  margin-block: 18px;
+}
+#landing .lp-sample img {
+  margin-block: 11px;
+}
+#landing #demoResult {
+  min-height: 74px;
+  padding-top: 15px;
+}
+#landing #demoChoices .pw-panel {
+  min-height: 98px;
+}
+#plan .sv-sheet[data-view='shop'] .sv-buys {
+  margin-top: 0;
+}
+#plan .pw-panel {
+  min-height: 98px;
+}
+@media (max-width: 760px) {
+  #landing .lp-lab {
+    display: grid;
+    row-gap: 25px;
+  }
+  #landing .lp-specimens {
+    margin: 0;
+  }
+}
+@media (max-width: 400px) {
+  #landing #demoChoices .sim-go button {
+    font-size: 15px;
+  }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  #plan .sv-sheet[data-view='shop'] .pw-panel {
+    min-height: 85px;
+  }
+}

@@ -1,0 +1,1523 @@
+/* Each painting is declared once, so the single-file edition embeds it once. */
+:root {--view-mars:url(assets/dusk.webp)}
+:root {--view-ocean:url(assets/reef.webp)}
+:root {--view-forest:url(assets/grove.webp)}
+:root {--view-factory:url(assets/foundry.webp)}
+:root {--view-lunar:url(assets/beacon.webp)}
+:root {--scene-lunar:url(assets/lunar.webp)}
+:root {--scene-factory:url(assets/factory.webp)}
+:root {--scene-forest:url(assets/forest.webp)}
+:root {--scene-ocean:url(assets/ocean.webp)}
+:root {--scene-mars:url(assets/mars.webp)}
+/* Reference pages, route comparisons and the mission notebook live on the same
+   paper as the survey. Keep the plot and source views on dark backgrounds. */
+#modal,
+#page {
+  --bg: var(--paper);
+  --card: #fffef8;
+  --recess: #e6ebe2;
+  --line: #c9d1c6;
+  --soft: #485e55;
+  --gold: #215940;
+  --mint: #16644c;
+  --ice: #16644c;
+  --rock: #ad3b23;
+  --graph: #112d25;
+  --axis: #7e9c90;
+  --winner: #e0eee2;
+  --edge: #79a58d;
+  --rule: #a7b3a8;
+  --wrong: #f9e6da;
+  --active: #fff3c9;
+  color-scheme: light;
+  color: var(--ink);
+  font-family: var(--title);
+  font-variant-numeric: tabular-nums;
+}
+#modal p,
+#page p,
+:is(#modal, #page) li {
+  font-size: 1rem;
+  color: #344f44;
+  line-height: 1.55;
+}
+:is(#modal, #page) :is(p, li) b {
+  color: var(--ink);
+}
+:is(#modal, #page) .good {
+  color: var(--mint);
+}
+:is(#modal, #page) .bad {
+  color: var(--rock);
+}
+:is(#modal, #page) :is(button, select, .btn) {
+  min-height: 44px;
+  min-width: 44px;
+  font: 720 0.9375rem/1.35 var(--title);
+  color: var(--ink);
+  border-radius: 5px;
+  box-shadow: none;
+  text-shadow: none;
+}
+#modal :is(button:not(.plain, .primary, .missionrow, .version), .btn),
+#modal select,
+#page :is(select, button:not(.plain, .primary)) {
+  border: 1px solid var(--rule);
+  background: var(--card);
+  color: var(--ink);
+}
+#modal :is(button:not(.plain, .primary, .missionrow, .version), .btn):hover:enabled,
+#modal :is(select, .plain, .btn):hover,
+#page button:not(.primary):hover:enabled {
+  background: var(--recess);
+  border-color: var(--pine);
+  color: var(--pine);
+}
+:is(#modal, #page) button.primary {
+  background: var(--sun);
+  border-color: #dbb948;
+  color: #192f24;
+  font-weight: 800;
+}
+:is(#modal, #page) button.primary:hover:enabled {
+  background: #ffe487;
+  border-color: #c9a027;
+}
+:is(#modal, #page) :is(button, .btn, select, input, summary, [tabindex='0']):focus-visible {
+  outline: 3px solid var(--focus, #147755);
+  outline-offset: 2px;
+}
+:is(#modal, #page) :is(button, select, summary, .btn) {
+  scroll-margin-block: 12px;
+}
+:is(#modal, #page) summary {
+  min-height: 44px;
+  color: var(--ink);
+}
+:is(#modal, #page) summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:is(#modal, #page) summary::marker {
+  color: var(--mint);
+}
+#modal pre,
+#page pre {
+  padding: 16px;
+  background: var(--graph);
+  border: 0;
+  border-radius: 5px;
+  font: 0.9rem/1.6 var(--mono);
+  color: #fffef8;
+  tab-size: 4;
+}
+:is(#modal, #page) pre code {
+  color: inherit;
+  font: inherit;
+}
+
+/* Pages of the notebook. The sticky row keeps Close available in long reports. */
+#modal {
+  --inset: clamp(16px, 4vw, 28px);
+  width: min(620px, calc(100vw - 24px));
+  max-width: none;
+  max-height: min(92dvh, var(--vh) - 24px);
+  padding: 0 var(--inset) var(--inset);
+  border: 0;
+  border-top: 4px solid var(--pine);
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 16px 70px #102f2650;
+  scroll-padding-top: 88px;
+  overflow-wrap: anywhere;
+}
+#modal.wide {
+  width: min(800px, calc(100vw - 24px));
+}
+#modal::backdrop {
+  background: #122e27a8;
+  backdrop-filter: blur(4px);
+}
+#modal .dlghead {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  margin: 0 0 16px;
+  padding-block: 12px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+#modal .dlghead h2 {
+  font: 800 clamp(1.45rem, 3vw, 2rem)/1.12 var(--display);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+#modal-heading svg {
+  width: 24px;
+  height: 24px;
+  color: var(--mint);
+}
+#modal-heading svg g:first-child {
+  fill: var(--pine);
+}
+#modal-heading svg g + g {
+  fill: var(--mint);
+}
+#modal .dlghead .square {
+  margin: 0 -8px 0 0;
+  color: var(--ink);
+}
+#modal .dlghead .square svg {
+  width: 22px;
+  height: 22px;
+}
+#modal .modalactions {
+  margin-block: 20px 0;
+  gap: 8px;
+  align-items: stretch;
+}
+#modal .modalactions + .modalactions {
+  margin-top: 8px;
+}
+#modal .modalactions > :is(button, .btn) {
+  margin: 0;
+  padding-inline: 14px;
+}
+#modal .modalactions > .primary {
+  flex: 1 1 auto;
+}
+#modal :is(.panel, .record, .numbers, .crewTest, .debrief, .version, .path-card, .path-side),
+#modal .path-reset > div:first-child {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 5px;
+  box-shadow: none;
+}
+#modal .scroll {
+  border-block: 1px solid var(--rule);
+}
+#modal :is(th, td) {
+  padding: 10px 12px;
+  border-color: var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+#modal th {
+  background: var(--recess);
+  z-index: 1;
+  color: var(--ink);
+}
+#modal td {
+  font: 0.875rem/1.5 var(--mono);
+  color: var(--ink);
+}
+#modal tr:hover td {
+  background: var(--card);
+}
+#modal table [data-do='probe'] {
+  color: var(--mint);
+}
+#modal .scroll + .modalactions {
+  margin-top: 16px;
+}
+#modal .compare-rows + .scroll tr :not(:first-child) {
+  font-family: var(--title);
+}
+#modal .compare-rows + .scroll td:last-child {
+  color: var(--soft);
+}
+#modal .compare-rows + .scroll [data-mark='fixed'] td:last-child {
+  color: var(--mint);
+  font-weight: 750;
+  background: var(--winner);
+}
+#modal .compare-rows + .scroll [data-mark='new'] td:last-child {
+  color: var(--rock);
+  font-weight: 750;
+  background: var(--wrong);
+}
+#modal .compare-rows + .scroll [data-mark='stillWrong'] td:last-child {
+  color: var(--ink);
+  font-weight: 750;
+  background: var(--recess);
+}
+#modal :is(ol, ul):not(.path-report ul) {
+  padding-left: 1.5rem;
+}
+#modal li::marker {
+  color: var(--mint);
+  font-weight: 800;
+}
+#modal details > p:first-of-type {
+  margin-top: 0;
+}
+#modal details > p:last-child {
+  margin-bottom: 8px;
+}
+#modal .dlghead + p {
+  margin-top: 0;
+}
+#modal p:last-child {
+  margin-bottom: 0;
+}
+
+/* Mission index. Artwork has its own crop, separate from the text. */
+#modal:has(.missionrow) {
+  width: min(680px, calc(100vw - 24px));
+  padding-inline: var(--inset);
+}
+#modal:has(.missionrow) p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+#modal .missionrow {
+  display: grid;
+  grid-template-columns: clamp(80px, 16vw, 128px) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 16px;
+  margin: 0;
+  padding: 8px;
+  background: none;
+  border: 1px solid transparent;
+  border-top-color: var(--line);
+  border-radius: 0;
+  min-height: 92px;
+}
+#modal .missionrow[aria-current='true'] {
+  background: var(--active);
+  border-color: #d3b551;
+  border-radius: 4px;
+}
+#modal .missionrow:hover {
+  border-color: var(--mint);
+  border-radius: 4px;
+  background: var(--winner);
+}
+#modal .missionrow .scene {
+  position: static;
+  mask-image: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background-color: var(--recess);
+  background-size: cover;
+}
+#modal .missionrow[data-n] .scene {
+  background-position: center;
+  background-size: cover;
+}
+.sv-land[data-terrain='mars'] > div,
+#missionArt[data-painting='mars'],
+#modal .missionrow[data-n='0'] .scene {
+  background-image: var(--scene-mars);
+}
+.sv-land[data-terrain='ocean'] > div,
+#missionArt[data-painting='ocean'],
+#modal .missionrow[data-n='1'] .scene {
+  background-image: var(--scene-ocean);
+}
+.sv-land[data-terrain='forest'] > div,
+#missionArt[data-painting='forest'],
+#modal .missionrow[data-n='2'] .scene {
+  background-image: var(--scene-forest);
+}
+.sv-land[data-terrain='factory'] > div,
+#missionArt[data-painting='factory'],
+#modal .missionrow[data-n='3'] .scene {
+  background-image: var(--scene-factory);
+}
+.sv-land[data-terrain='lunar'] > div,
+#missionArt[data-painting='lunar'],
+#modal .missionrow[data-n='4'] .scene {
+  background-image: var(--scene-lunar);
+}
+#modal .missionrow:hover .scene {
+  scale: 1;
+}
+#modal .missionrow span {
+  align-self: center;
+  max-width: none;
+  text-shadow: none;
+  padding-block: 6px;
+}
+#modal .missionrow b {
+  font-size: 1.1rem;
+  color: var(--ink);
+  font-weight: 800;
+}
+#modal .missionrow small {
+  font: 550 0.875rem/1.5 var(--title);
+  color: var(--soft);
+  text-shadow: none;
+}
+#modal .missionrow .good {
+  color: var(--mint);
+  font-weight: 750;
+}
+#modal .sv-report .sv-kicker {
+  border: 0;
+  padding-top: 0;
+}
+#modal .sv-report .sv-notes {
+  padding-top: 0;
+  gap: 0;
+}
+#modal .sv-report .sv-notes button.sv-note {
+  margin: 0;
+  padding: 12px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  font-size: 0.9375rem;
+}
+#modal .sv-report .sv-notes button.sv-note:hover:enabled {
+  background: var(--recess);
+}
+#modal .sv-report .sv-notes button.sv-note[aria-pressed='true'] {
+  background: var(--active);
+}
+#modal .sv-report .sv-notes button.sv-note[aria-pressed='true'] b {
+  color: var(--ink);
+  box-shadow: none;
+}
+
+/* Test receipt and feedback */
+#modal .panel.receipt {
+  padding: 16px;
+  margin-block: 16px;
+  display: block;
+}
+#modal .panel.receipt > code {
+  display: block;
+  margin-top: 4px;
+}
+#modal .finish {
+  padding: 20px;
+  border-radius: 5px;
+  border: 0;
+  background: var(--pine);
+  color: #fffef8;
+}
+#modal .finish::after {
+  content: none;
+}
+#modal .finish .big {
+  color: inherit;
+  font: 800 clamp(2.75rem, 7vw, 4rem)/1 var(--display);
+  letter-spacing: -0.04em;
+}
+#modal .finish .big.good {
+  color: var(--sun);
+}
+#modal .finish p {
+  font-size: 0.9375rem;
+  color: #f8f8ed;
+  margin: 4px 0 0;
+  text-shadow: none;
+}
+#modal .resultActions {
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+#modal .resultActions button {
+  margin: 0;
+  padding-inline: 8px;
+}
+#modal .scoreDetail ~ .modalactions button {
+  flex: 1 1 auto;
+}
+#modal .testedLine {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+#modal .record {
+  padding: 12px;
+  gap: 8px;
+}
+#modal .record small {
+  font-size: 0.875rem;
+}
+#modal .debrief {
+  padding: 14px 16px;
+  background: var(--recess);
+  border-color: transparent;
+}
+#modal .debrief b,
+#modal .crewTest strong {
+  color: var(--ink);
+  font-size: 1rem;
+}
+#modal .crewTest button {
+  min-height: 44px;
+  margin: 0;
+  font-size: 0.875rem;
+}
+#modal .crewTest button[aria-pressed='true'] {
+  border-color: var(--rock);
+  background-color: var(--wrong);
+  color: #8d291b;
+}
+#modal .crewTest .right[aria-pressed='true'] {
+  background-color: var(--winner);
+  border-color: var(--mint);
+  color: var(--mint);
+}
+#modal .crewTest .reply.bad {
+  color: var(--rock);
+}
+#modal .recalls code,
+#page .paircard .recalls code {
+  color: var(--ink);
+  white-space: nowrap;
+}
+#modal .recalls .bar {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  gap: 8px;
+}
+#modal .axisControls {
+  gap: 16px;
+  margin: 14px 0;
+}
+#modal .axisControls select {
+  color: var(--ink);
+  border-radius: 4px;
+  font-size: 1rem;
+}
+#modal .scatter {
+  background-color: var(--graph);
+  border-radius: 4px;
+}
+#modal .plotKey {
+  color: var(--ink);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Run history, attempts and branching */
+#modal .version {
+  border-radius: 4px;
+}
+#modal .version:hover {
+  border-color: var(--mint);
+  background: var(--winner);
+}
+#modal .version[aria-pressed='true'],
+#modal .path-card.is-current {
+  background: var(--active);
+  border-color: #d3b551;
+}
+#modal .version small,
+#modal .version span {
+  font-size: 0.9rem;
+}
+#modal .version strong {
+  color: var(--ink);
+  float: right;
+  padding-left: 8px;
+}
+#modal .runTrend {
+  --trend-ink: var(--mint);
+  --trend-goal: var(--rock);
+  color: var(--soft);
+  font: 0.875rem/1.4 var(--title);
+}
+#modal .trendLegend b {
+  color: var(--ink);
+}
+#modal .trendScale {
+  white-space: nowrap;
+}
+#modal .runTrend.detail .trendPlot {
+  box-shadow:
+    0 -1px var(--line),
+    0 1px var(--line);
+}
+#modal .path-heading h3 {
+  font-size: 1.125rem;
+  color: var(--ink);
+}
+#modal .path-card,
+#modal .path-side {
+  overflow-wrap: anywhere;
+}
+#modal :is(.path-card, .path-side) small,
+#modal .path-current,
+#modal :is(.path-key, .path-report details, .path-delta span, .path-topline span, .path-actions button) {
+  font-size: 0.875rem;
+}
+#modal .path-actions {
+  gap: 8px;
+}
+#modal .path-reset > div:first-child {
+  color: var(--ink);
+  background: var(--recess);
+}
+#modal .path-side select {
+  color: var(--ink);
+  margin-bottom: 12px;
+  padding-inline: 6px;
+}
+#modal .path-side strong {
+  color: var(--ink);
+}
+#modal .path-side + .path-side strong {
+  color: var(--mint);
+}
+#modal .path-warning {
+  color: var(--rock);
+}
+#modal .path-report [data-mark='new'] {
+  --dot: var(--rock);
+}
+#modal .path-report [data-mark='stillCorrect'] {
+  --dot: #c2cec2;
+}
+#modal .path-report [data-mark='stillWrong'] {
+  --dot: repeating-linear-gradient(130deg, #56453e 0 3px, #d6bdae 3px 4px);
+}
+#modal .path-grid i {
+  height: 14px;
+  border-radius: 1px;
+  display: grid;
+  place-items: center;
+}
+#modal .path-grid [data-mark='new']::before,
+#modal .path-grid [data-mark='fixed']::before {
+  font: 800 12px/1 var(--title);
+  color: white;
+  content: '×';
+}
+#modal .path-grid [data-mark='fixed']::before {
+  content: '✓';
+}
+#modal .path-classes {
+  column-gap: 24px;
+}
+#modal .path-delta strong {
+  font-size: 1rem;
+}
+#modal .path-report li {
+  font-size: 0.9375rem;
+}
+
+/* Comparison pages and practice */
+#page {
+  --paper: #f4f4ed;
+  width: 89.4%;
+  margin-inline: auto;
+  padding-block: 0 48px;
+}
+#page.duel,
+#page.comparison {
+  max-width: 1440px;
+}
+#page .pagehead::after {
+  display: none;
+  content: none;
+}
+#page .pagehead {
+  min-height: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-block: clamp(20px, 3vw, 40px) 24px;
+}
+#page .pagehead h1 {
+  margin-block: 8px 0;
+  font: 800 clamp(2.15rem, 3.8vw, 3.875rem)/1.07 var(--display);
+  letter-spacing: -0.035em;
+}
+#page .pagehead .eyebrow,
+#page .duel-meta {
+  padding: 0;
+  min-height: 0;
+  font: 0.875rem/1.45 var(--mono);
+  letter-spacing: 0.035em;
+  color: var(--mint);
+}
+#page .pagehead button {
+  background: transparent;
+  border-color: var(--rule);
+}
+#page .pagehead button:hover:not(:disabled) {
+  background: var(--recess);
+  border-color: var(--pine);
+}
+#page > p:first-of-type {
+  max-width: 76ch;
+  font-size: 1.0625rem;
+  color: var(--ink);
+}
+#page .panel {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 5px;
+}
+#page .accuracyMeter {
+  --fill: #6b8376;
+  height: 6px;
+  background: #d3dbd1;
+  mask-image: none;
+  border-radius: 1px;
+}
+#page .insight,
+#page .insight:has(.good),
+#page .insight:has(.bad) {
+  border-radius: 0;
+  border: none;
+  border-top: 3px solid var(--pine);
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  padding: 16px 0;
+}
+#page .insight > div:first-child {
+  border-color: var(--rule);
+}
+#page .insight strong,
+#page .paircard strong {
+  font: 800 2.25rem/1.1 var(--display);
+  letter-spacing: -0.03em;
+}
+#page .insight b {
+  font-size: 1.2rem;
+}
+#page .insight small {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+#page .comparisonGrid {
+  gap: 16px;
+  margin-top: 24px;
+  grid-template-columns: minmax(0, 1.3fr) minmax(420px, 1fr);
+}
+#page .compareMap {
+  --focus: var(--sun);
+  --line: #ffffff30;
+  --soft: #d0dbd2;
+  --mint: #8ce2b0;
+  --rock: #ff925e;
+  color: #fffef8;
+  background: var(--graph);
+  border: 1px solid var(--graph);
+  border-radius: 5px;
+  overflow: hidden;
+  align-self: start;
+}
+#page .compareMap .bar {
+  padding: 8px 12px;
+}
+#page .compareMap > small {
+  padding: 0 16px 8px;
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+#page .compareMap .bar > button {
+  color: inherit;
+}
+#page .compareMap .tabs {
+  gap: 0;
+  background: transparent;
+  padding: 0;
+}
+#page .compareMap .tabs button {
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  color: var(--soft);
+}
+#page .compareMap button:hover:enabled {
+  color: white;
+  background: #ffffff1a;
+}
+#page .compareMap .tabs button[aria-pressed='true'] {
+  background: var(--sun);
+  color: var(--ink);
+  box-shadow: none;
+}
+#page .compareMap .plot {
+  min-height: 0;
+}
+#page .compareMap .inset::before,
+#page .compareMap .inset::after,
+#page .compareMap .plot::before {
+  font-size: 0.8125rem;
+  color: var(--soft);
+}
+#page .filters {
+  padding: 8px;
+  gap: 4px;
+  justify-content: space-around;
+}
+#page .filters button {
+  color: #fffef8;
+  font-size: 0.875rem;
+  gap: 7px;
+}
+#page .filters button[aria-pressed='true'] {
+  background: #ffffff1a;
+  border-color: white;
+}
+#page .filters button[data-mark='fixed'][aria-pressed='true'] {
+  background: #8ce2b01c;
+  border-color: var(--mint);
+}
+#page .filters button[data-mark='new'][aria-pressed='true'] {
+  background: #ff925e1c;
+  border-color: var(--rock);
+}
+#page .two,
+#page .pairActions {
+  gap: 12px;
+}
+#page .paircard {
+  padding: 8px 16px 12px;
+}
+#page .paircard .bar {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#page .paircard select {
+  min-height: 44px;
+  padding: 0 2px;
+  margin: 0 0 0 -2px;
+  font: 740 0.9375rem/1.4 var(--title);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+#page .paircard option {
+  color: var(--ink);
+}
+#page .paircard > code {
+  font-size: 0.875rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+#page .paircard > small {
+  display: block;
+  font-size: 0.875rem;
+}
+#page .paircard .recalls {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+#page .paircard .recalls .bar {
+  padding: 4px 0;
+  font-size: 0.875rem;
+}
+#page .paircard .recalls code {
+  font-size: 0.875rem;
+}
+#page .source {
+  background: var(--card);
+  padding: 0 16px;
+}
+#page .source summary {
+  color: var(--ink);
+  font: 740 1rem/1.45 var(--title);
+  letter-spacing: 0;
+  text-transform: none;
+}
+#page .source pre {
+  --mint: #a4f0c5;
+  --rock: #ffb18a;
+  max-height: 210px;
+  margin-bottom: 12px;
+  padding: 12px;
+  font-size: 0.875rem;
+  color: #fffef8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#page .source button {
+  margin-bottom: 12px;
+}
+#page .pairActions {
+  align-self: end;
+  background: var(--paper);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+#page .pairActions button {
+  padding: 8px 6px;
+  font-size: 0.875rem;
+  gap: 4px;
+}
+#page .question {
+  padding: 4px 16px;
+}
+#page .question summary {
+  color: var(--ink);
+}
+#page .question p:first-of-type {
+  margin-top: 0;
+}
+#page .question button {
+  margin: 0 8px 8px 0;
+}
+#page .question .answer:not(:empty) {
+  background: var(--recess);
+  border-radius: 4px;
+  padding: 12px;
+}
+#page .question small {
+  margin-bottom: 12px;
+}
+
+/* Practice has a fixed example on the page and a single decision panel. */
+#page .duel-setup {
+  grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  gap: clamp(24px, 4vw, 64px);
+}
+#page .duel-setup > div:first-child {
+  padding: 20px 0;
+  border-top: 3px solid var(--pine);
+}
+#page .duel-setup > div + div,
+#page .duel-lesson {
+  --gold: var(--sun);
+  --soft: #d6e0d6;
+  --mint: #9af4c8;
+  --ice: var(--sun);
+  --rock: #ffb18a;
+  --line: #ffffff47;
+  --focus: var(--sun);
+  color: #fffef8;
+  background: var(--pine);
+  border: none;
+  border-radius: 5px;
+}
+#page #duel-model,
+#page .duel-setup legend,
+#page .duel-lesson h3 {
+  font: 800 clamp(1.45rem, 2.1vw, 2rem)/1.16 var(--display);
+  letter-spacing: -0.025em;
+}
+#page .duel-setup p + p {
+  margin-top: 12px;
+}
+#page .duel-setup .duel-python {
+  margin-top: 16px;
+}
+#page .duel-setup pre {
+  background: var(--graph);
+  padding: 16px;
+  margin: 0;
+}
+#page .duel-setup pre code {
+  color: #fffef8;
+  line-height: 1.6;
+}
+#page .duel-setup label:not(.duel-skip) {
+  background: transparent;
+  border-color: #ffffff69;
+  border-radius: 4px;
+  padding: 14px;
+}
+#page .duel-setup label:not(.duel-skip):hover {
+  background: #ffffff12;
+  border-color: #fffef8;
+}
+#page .duel-setup label:has(input:checked):not(.duel-skip) {
+  background: #ffda6414;
+  border-color: var(--sun);
+}
+#page .duel-setup label.duel-skip {
+  border-radius: 4px;
+  padding: 6px 15px;
+}
+#page .duel-setup label small {
+  font: 500 0.9rem/1.45 var(--title);
+}
+#page .duel-setup label svg {
+  width: 26px;
+  height: 26px;
+}
+#page .duel-setup input {
+  accent-color: var(--sun);
+  color-scheme: dark;
+  min-height: 20px;
+}
+#page .duel-setup label:focus-within {
+  outline: none;
+}
+#page .duel-setup label:has(input:focus-visible) {
+  outline: 3px solid #fffef8;
+  outline-offset: 3px;
+}
+#page .duel-setup input:focus-visible {
+  outline: none;
+}
+#page .duel-setup button,
+#page .duel-lesson button {
+  min-height: 48px;
+  font-size: 1rem;
+}
+#page .duel-setup fieldset:disabled label {
+  cursor: default;
+}
+#page .duel-board {
+  border-radius: 4px;
+  border-top: 3px solid var(--pine);
+}
+#page .duel-board caption {
+  color: var(--soft);
+  text-align: left;
+  font-size: 0.9375rem;
+  padding: 8px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+#page .duel-board .duel-forecast {
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+#page .duel-board th {
+  color: var(--ink);
+}
+#page .duel-board :is(h2, h3) {
+  font: 800 1.25rem/1.25 var(--title);
+  letter-spacing: -0.025em;
+}
+#page .duel-board .duel-meta {
+  color: var(--mint);
+}
+#page .duel-board .duel-cell {
+  border-radius: 4px;
+}
+#page .duel-board .duel-cell strong {
+  font-family: var(--display);
+  font-weight: 800;
+}
+#page .duel-best svg {
+  color: white;
+}
+#page .duel-lesson .duel-meta {
+  color: var(--sun);
+}
+#page .duel-lesson p {
+  color: #e7eee6;
+}
+#page .duel-lesson .duel-slopes {
+  color: #f4f4ed;
+}
+#page .duel-detail summary {
+  color: var(--ink);
+}
+
+/* Compact layouts keep the forecasts and outcomes on the same row. */
+@media (max-width: 1160px) {
+  #page {
+    width: 93%;
+  }
+}
+@media (min-width: 1121px), (min-width: 641px) and (max-width: 980px) {
+  #page .compareMap {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+  #page .compareMap .bar {
+    display: contents;
+  }
+  #page .compareMap .tabs {
+    margin: 8px 12px;
+  }
+  #page .compareMap [data-do='swap'] {
+    grid-column: 3;
+    margin-right: 12px;
+  }
+  #page .compareMap > small {
+    grid-area: 1 / 2;
+    justify-self: center;
+    padding: 0;
+  }
+  #page .compareMap :is(.plot, .filters) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 981px) and (max-height: 840px) {
+  #page .pagehead {
+    padding-block: 18px 20px;
+  }
+  #page .pagehead h1 {
+    font-size: clamp(2rem, 3.25vw, 3rem);
+    margin-top: 4px;
+  }
+  #page .insight,
+  #page .insight:has(.good, .bad) {
+    padding-block: 10px;
+  }
+  #page .insight strong,
+  #page .paircard strong {
+    font-size: 1.875rem;
+  }
+  #page .insight small {
+    margin-top: 2px;
+  }
+  #page .comparisonGrid {
+    margin-top: 16px;
+    row-gap: 12px;
+  }
+  #page .paircard {
+    padding-block: 2px 6px;
+  }
+  #page .paircard .accuracyMeter {
+    margin-block: 8px;
+  }
+  #page .paircard .recalls {
+    margin-top: 8px;
+    padding-top: 4px;
+  }
+  #page .paircard .recalls .bar {
+    padding-block: 2px;
+  }
+  #page .source pre {
+    max-height: 128px;
+  }
+}
+@media (min-width: 981px) and (max-height: 760px) {
+  #page .pagehead {
+    padding-block: 12px;
+  }
+  #page .pagehead h1 {
+    font-size: clamp(2rem, 3vw, 2.5rem);
+  }
+  #page .insight,
+  #page .insight:has(.good, .bad) {
+    padding-block: 8px;
+  }
+  #page .comparisonGrid {
+    margin-top: 12px;
+    row-gap: 8px;
+  }
+  #page .source pre {
+    max-height: 96px;
+  }
+  #page .compareMap .tabs {
+    margin-block: 4px;
+  }
+  #page .filters {
+    padding-block: 4px;
+  }
+}
+@media (min-width: 981px) and (max-width: 1120px) {
+  #page .comparisonGrid {
+    gap: 12px;
+  }
+  #page .compareMap .filters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #page .paircard {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 980px) {
+  #page .comparisonGrid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 16px;
+    gap: 12px;
+  }
+  #page .pagehead {
+    align-items: flex-start;
+    gap: 12px;
+    padding-block: 20px;
+  }
+  #page .pagehead h1 {
+    font-size: clamp(2rem, 4.5vw, 2.5rem);
+  }
+  #page .pagehead button {
+    position: static;
+    align-self: center;
+  }
+  #page .pairActions {
+    position: static;
+    margin: 0;
+    padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+  }
+  #page .sources {
+    scroll-margin-block-end: 72px;
+  }
+  #page .paircard {
+    padding-block: 6px 12px;
+  }
+  #page .paircard strong {
+    font-size: 1.875rem;
+  }
+}
+@media (max-width: 900px) {
+  #page.duel,
+  #page.comparison {
+    max-width: 730px;
+    width: 92%;
+  }
+}
+@media (max-width: 850px) {
+  #page .duel-setup {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #page .duel-setup > div:first-child {
+    padding: 16px 0;
+  }
+}
+@media (max-width: 740px) {
+  #page .duel-board caption {
+    display: block;
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 640px) {
+  #modal .dlghead {
+    padding-block: 8px;
+    margin-bottom: 12px;
+  }
+  #modal .dlghead h2 {
+    gap: 8px;
+  }
+  #modal .dlghead h2 svg {
+    width: 20px;
+    height: 20px;
+  }
+  #modal .dlghead .square {
+    align-self: start;
+  }
+  #modal .modalactions {
+    margin-top: 16px;
+  }
+  #modal .modalactions :is(button, .btn) {
+    font-size: 0.875rem;
+    flex: 1 1 auto;
+    padding: 8px 12px;
+  }
+  #modal .modalactions:has(> :nth-child(3)) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #modal .modalactions:has(> :nth-child(3)) > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  #modal .missionrow {
+    gap: 12px;
+  }
+  #modal .missionrow b {
+    font-size: 1rem;
+  }
+  #modal .resultActions button {
+    font-size: 0.875rem;
+    gap: 5px;
+  }
+  #modal .finish {
+    padding: 16px;
+  }
+  #modal .finish p {
+    max-width: none;
+  }
+  #modal .record {
+    padding: 10px;
+    align-items: end;
+  }
+  #modal .record small {
+    line-height: 1.35;
+  }
+  #modal .axisControls {
+    align-items: end;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #modal .axisControls select {
+    display: block;
+    width: 100%;
+    margin: 4px 0 0;
+  }
+  #modal :is(th, td) {
+    padding: 8px;
+  }
+  #modal .compare-rows + .scroll :is(th, td) {
+    padding: 8px clamp(2px, 1vw, 6px);
+    white-space: normal;
+    overflow-wrap: normal;
+    font-size: 0.875rem;
+  }
+  #modal .compare-rows + .scroll :is(th, td):last-child {
+    padding-left: 6px;
+  }
+  #modal .trendLegend {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  #modal .path-heading,
+  #modal .path-delta,
+  #modal .path-summary {
+    font-size: 0.875rem;
+  }
+  #modal .path-side select {
+    font-size: 0.875rem;
+    padding-inline: 3px;
+  }
+  #modal .path-actions button {
+    padding-inline: 8px;
+  }
+  #modal .path-key {
+    margin-top: 12px;
+    gap: 8px;
+  }
+  #modal .path-grid {
+    gap: 2px;
+  }
+  #modal .path-classes {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  #page.comparison .pagehead,
+  #page.duel .pagehead {
+    display: block;
+    padding-block: 12px 20px;
+  }
+  #page .pagehead .eyebrow,
+  #page.duel .pagehead .eyebrow {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    padding: 0 132px 0 0;
+    text-wrap: pretty;
+  }
+  #page.duel .pagehead .eyebrow {
+    padding-right: 145px;
+  }
+  #page.comparison .pagehead button,
+  #page.duel .pagehead button {
+    position: absolute;
+    top: 12px;
+    right: 0;
+    font-size: 0.875rem;
+    padding-inline: 10px;
+  }
+  #page.comparison .pagehead h1,
+  #page.duel .pagehead h1 {
+    font-size: clamp(1.875rem, 8.3vw, 2.375rem);
+    margin-top: 12px;
+  }
+  #page .insight,
+  #page .insight:has(.good, .bad) {
+    padding-block: 12px;
+    gap: 8px;
+  }
+  #page .insight b {
+    font-size: 1.0625rem;
+  }
+  #page .insight small {
+    margin-top: 2px;
+    font-size: 0.9rem;
+  }
+  #page .insight strong {
+    font-size: 1.75rem;
+  }
+  #page .comparisonGrid {
+    gap: 8px;
+    margin-top: 12px;
+  }
+  #page .two,
+  #page .pairActions {
+    gap: 8px;
+  }
+  #page .paircard {
+    padding: 0 10px 8px;
+  }
+  #page .paircard > .bar {
+    gap: 0;
+  }
+  #page .paircard select {
+    font-size: 0.875rem;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+  }
+  #page .paircard .bar > code {
+    font-size: 0.8125rem;
+  }
+  #page .paircard > small {
+    line-height: 1.35;
+  }
+  #page .paircard .recalls {
+    margin-top: 8px;
+    padding-top: 4px;
+  }
+  #page .paircard .recalls .bar {
+    padding: 2px 0;
+    gap: 2px;
+  }
+  #page .paircard .recalls .bar span::before {
+    margin-right: 5px;
+  }
+  #page .paircard .recalls code {
+    font-size: 0.8125rem;
+  }
+  #page .compareMap .bar {
+    padding: 4px;
+    gap: 4px;
+  }
+  #page .compareMap > small {
+    padding-inline: 10px;
+  }
+  #page .compareMap .tabs button {
+    font-size: 0.875rem;
+    padding-inline: clamp(5px, 2vw, 12px);
+  }
+  #page .compareMap .inset::before,
+  #page .compareMap .inset::after,
+  #page .compareMap .plot::before {
+    font-size: 0.6875rem;
+  }
+  #page .compareMap .inset {
+    inset: 12% 4% 5% 8%;
+  }
+  #page .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding: 4px 8px;
+  }
+  #page .filters button {
+    font-size: 0.875rem;
+    padding: 6px;
+    justify-content: flex-start;
+    white-space: normal;
+  }
+  #page .pairActions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #page .pairActions .primary {
+    grid-column: 1 / -1;
+  }
+  #page .source,
+  #page .question {
+    padding-inline: 12px;
+  }
+  #page .source .two {
+    grid-template-columns: 1fr;
+  }
+  #page .source pre {
+    max-height: 40dvh;
+  }
+  #page.duel .duel-setup > div:first-child {
+    padding: 16px 0 4px;
+  }
+  #page > p:first-of-type {
+    font-size: 1rem;
+  }
+  #page.duel .duel-setup > div + div {
+    padding: 20px 16px;
+  }
+  #page.duel .duel-setup legend {
+    font-size: 1.375rem;
+  }
+  #page.duel .duel-setup pre {
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  #page.duel .duel-setup pre code {
+    font-size: 0.875rem;
+  }
+  #page .duel-board .duel-mobile {
+    font-size: 0.875rem;
+    font-family: var(--title);
+    font-weight: 750;
+  }
+  #page .duel-cell span,
+  #page .duel-mobile code {
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 375px) {
+  #modal {
+    --inset: 12px;
+  }
+  #modal:has(.compare-rows) {
+    --inset: 10px;
+    width: calc(100vw - 12px);
+  }
+  #modal .compare-rows + .scroll :is(th, td) {
+    font-size: 0.8125rem;
+    letter-spacing: -0.025em;
+    padding-inline: 2px;
+  }
+  #modal .missionrow {
+    grid-template-columns: 64px 1fr;
+    gap: 10px;
+    padding: 6px;
+  }
+  #modal .path-actions {
+    gap: 4px;
+  }
+  #modal .path-card {
+    padding: 10px;
+  }
+  #modal .path-side {
+    padding: 8px 6px;
+  }
+  #modal .path-side select {
+    font-size: 0.8125rem;
+  }
+  #modal .resultActions button svg {
+    display: none;
+  }
+  #page {
+    width: calc(100% - 24px);
+  }
+  #page .paircard {
+    padding-inline: 8px;
+  }
+  #page .paircard strong {
+    font-size: 1.625rem;
+  }
+  #page .paircard .bar {
+    flex-wrap: wrap;
+  }
+  #page .paircard > .bar > code {
+    font-size: 0.75rem;
+  }
+  #page .paircard .recalls .bar {
+    font-size: 0.8125rem;
+  }
+  #page .compareMap .tabs button,
+  #page .compareMap [data-do='swap'] {
+    font-size: 0.8125rem;
+    padding-inline: 5px;
+  }
+}
+@media (max-height: 460px) {
+  #modal .dlghead {
+    position: static;
+    padding-block: 6px;
+    margin-bottom: 12px;
+  }
+  #modal {
+    scroll-padding-top: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #modal[open],
+  :is(#modal, #page) *,
+  :is(#modal, #page) *::before {
+    animation: none;
+  }
+}
+html.quiet #modal[open],
+html.quiet :is(#modal, #page) *,
+html.quiet :is(#modal, #page) *::before {
+  animation: none;
+  transition: none;
+}

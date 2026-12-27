@@ -1,0 +1,60 @@
+/* Boundary controls share the plot and label marks with the data lab. */
+#lab #labBoundary {border-top:1px solid #d6ded1;font-size:.92em;padding:3px 0}
+#lab #labGraph .bl-editing {touch-action:pinch-zoom;user-select:none;cursor:crosshair}
+#lab .bl-head,#lab .bl-actions,#lab #blSides,#lab #blPoints,#lab .bl-pair,#lab .bl-pair label {
+  display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap
+}
+#lab .bl-head {justify-content:space-between}
+#lab #blToggle {min-height:44px;font:780 1.08em var(--lp-font);gap:10px}
+#lab #blToggle:hover {color:var(--rust)}
+#lab #blToggle svg,#lab .bl-report h3 svg {color:var(--rust)}
+#lab #blSides {font-weight:730}
+#lab #blSides:empty {display:none}
+#lab #labBoundary p {max-width:none;color:var(--sub)}
+#lab #blStatus:not(:empty) {padding:2px 0 10px}
+#lab #blTools {padding-bottom:10px}
+#lab #blPoints {gap:6px 18px;margin-top:8px}
+#lab .bl-pair {flex:1 1 200px;gap:8px;flex-wrap:nowrap}
+#lab .bl-pair b {color:var(--rust);font-weight:800}
+#lab .bl-pair label {gap:5px;flex-wrap:nowrap;font-size:1em;flex:1;min-width:0}
+#lab .bl-pair input {
+  background:white;color:var(--leaf);border:1px solid #7d978b;min-height:40px;
+  min-width:0;width:100%;border-radius:5px;font:550 16px var(--lp-font);padding:4px;
+  letter-spacing:-.03em;font-variant-numeric:tabular-nums
+}
+#lab :is(.bl-pair input,.bl-report [tabindex]):focus-visible {outline:3px solid var(--rust);outline-offset:2px}
+#lab .bl-actions {gap:6px;margin-top:10px}
+#lab .bl-actions button {border:1px solid #899e92;min-height:40px;border-radius:5px;font-size:1em;padding:5px 11px}
+#lab .bl-actions button:not(:disabled):hover {background:#e8eee4;color:var(--leaf)}
+#lab .bl-actions #blAdd {background:var(--leaf);color:#fffce9;border-color:var(--leaf)}
+#lab .bl-actions #blAdd:hover {background:#20594a}
+#lab .bl-report {
+  margin:12px 0 0;padding:clamp(22px,2.2vw,40px);background:#fffefa;
+  border:1px solid var(--line);border-radius:10px
+}
+#lab .bl-results {display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+#lab .bl-report h3 {margin-bottom:6px}
+#lab .bl-report p {font-size:.94em;margin-top:8px;color:var(--sub);max-width:none}
+#lab .bl-report .dl-measures strong {color:var(--leaf)}
+#lab .bl-report .dl-measures [data-line-score] {color:var(--rust)}
+#lab .bl-report .dl-mark.dl-m0 {background:#b54720}
+#lab .bl-report .dl-mark.dl-m1 {background:#00736f}
+#lab .bl-report details {margin-top:16px;padding-top:0}
+#lab .bl-report summary {padding-top:12px;font:750 1em var(--lp-font)}
+#lab .bl-report .dl-table {margin-top:12px;height:auto;max-height:250px}
+#lab .bl-report .dl-table tr {cursor:auto}
+#lab .bl-report .dl-table td {padding:8px 6px}
+#lab .bl-report .dl-table tbody th {position:static;background:none;font:inherit}
+@media(max-width:1050px){
+  #lab .bl-results {gap:18px}
+}
+@media(max-width:800px){
+  #lab .bl-results {grid-template-columns:100%}
+  #lab .bl-report {padding:20px}
+}
+@media(max-width:470px){
+  #lab .bl-report {padding:16px}
+  #lab .bl-report .dl-measures [data-line-score] {font-size:30px}
+  #lab #blSides {margin-bottom:5px;gap:5px 10px}
+  #lab .bl-actions button {padding:5px 9px}
+}

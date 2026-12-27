@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#081f25" />
+    <meta
+      name="description"
+      content="A game about choosing data. Buy the readings that matter, train a real model offline and see who pays for its mistakes."
+    />
+    <title>LabelRush</title>
+    <link rel="icon" href="assets/survey.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/Manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="vendor/codemirror.min.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="duel.css" />
+    <link rel="stylesheet" href="station.css" />
+    <link rel="stylesheet" href="field-pages.css" />
+    <link rel="stylesheet" href="builder.css" />
+    <link rel="stylesheet" href="expedition.css" />
+    <link rel="stylesheet" href="trend.css" />
+    <link rel="stylesheet" href="fieldwork.css" />
+    <link rel="stylesheet" href="attempts.css" />
+    <link rel="stylesheet" href="survey.css" />
+    <link rel="stylesheet" href="secondary.css" />
+    <link rel="stylesheet" href="learning.css" />
+    <link rel="stylesheet" href="evidence.css" />
+    <link rel="stylesheet" href="landing.css" />
+    <link rel="stylesheet" href="resources.css" />
+    <link rel="stylesheet" href="finish.css" />
+    <link rel="stylesheet" href="flight.css" />
+    <link rel="stylesheet" href="atlas.css" />
+    <link rel="stylesheet" href="hero.css" />
+    <link rel="stylesheet" href="data-lab.css" />
+    <link rel="stylesheet" href="campaign-data.css" />
+    <link rel="stylesheet" href="boundary.css" />
+    <link rel="stylesheet" href="transfer.css" />
+    <link rel="stylesheet" href="budget.css" />
+    <link rel="stylesheet" href="quest.css" />
+    <script defer src="vendor/codemirror.min.js"></script>
+    <script defer src="vendor/python.min.js"></script>
+    <script defer src="vendor/closebrackets.min.js"></script>
+    <script defer src="vendor/matchbrackets.min.js"></script>
+    <script defer src="challenges.js"></script>
+    <script defer src="market.js"></script>
+    <script defer src="catalog.js"></script>
+    <script defer src="lessons.js"></script>
+    <script defer src="budget-models.js"></script>
+    <script defer src="power.js"></script>
+    <script defer src="resource-ui.js"></script>
+    <script defer src="inference.js"></script>
+    <script defer src="studio-zip.js"></script>
+    <script defer src="storage.js"></script>
+    <script defer src="compare.js"></script>
+    <script defer src="studio-ui.js"></script>
+    <script defer src="shop.js"></script>
+    <script defer src="experiments.js"></script>
+    <script defer src="fieldwork.js"></script>
+    <script defer src="attempts.js"></script>
+    <script defer src="practice.js"></script>
+    <script defer src="duel.js"></script>
+    <script defer src="learning.js"></script>
+    <script defer src="evidence.js"></script>
+    <script defer src="survey.js"></script>
+    <script defer src="landing-demo.js"></script>
+    <script defer src="flight.js"></script>
+    <script defer src="atlas.js"></script>
+    <script defer src="lab-samples.js"></script>
+    <script defer src="boundary.js"></script>
+    <script defer src="data-lab.js"></script>
+    <script defer src="transfer.js"></script>
+    <script defer src="budget-data.js"></script>
+    <script defer src="budget.js"></script>
+    <script defer src="quest-data.js"></script>
+    <script defer src="quest-odds.js"></script>
+    <script defer src="quest-seasons.js"></script>
+    <script defer src="quest-worlds.js"></script>
+    <script defer src="quest-art.js"></script>
+    <script defer src="quest-why.js"></script>
+    <script defer src="quest-store.js"></script>
+    <script defer src="quest-field.js"></script>
+    <script defer src="quest.js"></script>
+    <script defer src="quest-exam.js"></script>
+    <script defer src="landing.js"></script>
+    <script defer src="campaign-data.js"></script>
+    <script defer src="studio.js"></script>
+  </head>
+  <body>
+<dialog id="lrTransfer" aria-labelledby="transferTitle"></dialog>
+<div id="quest" hidden></div>
+<main id="landing">
+  <section id="cover" data-world="mars" aria-labelledby="coverTitle">
+    <div class="hr-view">
+    <div class="hr-land" aria-hidden="true">
+      <div class="lp-illustration hr-art" data-scene="mars" data-active></div>
+      <div class="hr-art" data-scene="ocean"></div>
+      <div class="hr-art" data-scene="forest"></div>
+      <div class="hr-art" data-scene="factory"></div>
+      <div class="hr-art" data-scene="lunar"></div>
+    </div>
+    <div class="lp-width">
+      <div class="lp-top"><span class="lp-mark"><svg viewBox="0 0 46 36" width="41" height="32" fill="currentColor" aria-hidden="true"><path d="M1 22 15 0h10L11 22zM15 22 29 0h12L27 22zM1 26h41v8H1z"/></svg>LabelRush</span></div>
+      <div class="lp-pitch" id="missionPreview">
+        <div class="exp-route"><span id="expCount">Level 01</span><span id="hrName">Mars Ice Survey</span></div>
+        <h1 id="coverTitle" tabindex="-1"><span>Spot the pattern.</span> <em>Spend less.</em></h1>
+        <p id="hrBrief">A crew needs water. Which facts are worth paying for?</p>
+      </div>
+    </div>
+    <div class="hr-prompt lp-width"><span>Choose a level</span><i data-i="down"></i><a id="hiveLink" href="#level-hive" hidden>Final challenge</a><button type="button" id="newPlayer" hidden>New player</button></div>
+    </div>
+    <div class="hr-band"><div class="lp-width" id="hrTabs" role="group" aria-label="Choose a level"></div></div>
+  </section>
+  <section id="budget" aria-labelledby="bgTitle" hidden></section>
+  <div id="practice" hidden>
+    <header class="practice-header">
+      <div class="lp-top lp-width">
+        <a class="lp-mark" href="#cover" aria-label="LabelRush home">
+         <svg viewBox="0 0 46 36" width="41" height="32" fill="currentColor" aria-hidden="true"><path d="M1 22 15 0h10L11 22zM15 22 29 0h12L27 22zM1 26h41v8H1z"/></svg>LabelRush
+        </a>
+        <div class="lp-nav" role="navigation" aria-label="Main" id="landingNav">
+          <button data-cover="help">How to play</button>
+          <a href="#demo">Mars demo</a>
+          <button data-cover="challenge"><i data-i="compass"></i>Quick challenge</button>
+          <a href="#missions">Missions</a>
+          <a href="#questions">FAQ</a>
+        </div>
+        <button data-cover="wide" class="lp-full" aria-label="Enter full screen" title="Enter full screen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg><span>Full screen</span>
+        </button>
+        <button data-cover="menu" class="lp-menu" aria-label="Menu" aria-expanded="false" aria-controls="landingNav">
+         <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+      <p class="lp-width" id="landingStatus" role="status" hidden></p>
+    </header>
+  <section id="lab" aria-labelledby="labTitle">
+    <div class="lp-width">
+      <div class="dl-head">
+        <div><div class="dl-kicker"><i data-i="flask"></i>Data lab</div>
+          <h2 id="labTitle">Which dataset would you trust?</h2>
+        </div>
+        <select id="labWorld" aria-label="Data lab mission"></select>
+      </div>
+      <div class="dl-intro"><p>A model learns a rule from 48 sites. Check it on 100 separate cases.</p>
+        <button id="labGuide">Guide me on Mars</button>
+        <button id="labReturn" data-cover="play" hidden>Back to Mars</button>
+        <button data-transfer>Transfer check</button>
+      </div>
+      <div class="dl-bench">
+        <div class="dl-source">
+          <h3><span>01</span> Choose a dataset</h3>
+          <div id="labChoices" role="group" aria-label="Training dataset"></div>
+          <p id="labClue"></p>
+        </div>
+        <div class="dl-chart" id="labChart" tabindex="-1">
+          <div class="dl-chart-top">
+            <strong id="labCaption"></strong>
+            <div class="dl-switch" role="group" aria-label="Inspect training data">
+              <button data-lab-view="plot">Plot</button><button data-lab-view="rows">Rows</button>
+            </div>
+          </div>
+          <div id="labReadout"></div>
+          <div id="labGraph"></div>
+          <div id="labItem"></div>
+          <div id="labBoundary"></div>
+        </div>
+        <div class="dl-fit">
+          <h3><span>02</span> Match a model</h3>
+          <select id="labMethod" aria-label="Data lab model"></select>
+          <p id="labReason"></p>
+          <div id="labForecast" hidden>
+            <label for="labGuess">Which mistake do you expect more often?</label>
+            <select id="labGuess"><option value="">Make a prediction…</option><option>Missing ice</option><option>Calling rock ice</option><option>Both equally often</option></select>
+          </div>
+          <button id="labTrain">Train model</button>
+          <div id="labStatus" role="status"></div>
+        </div>
+      </div>
+      <div id="labResults" hidden tabindex="-1"></div>
+      <div class="dl-foot">
+        <p>Simulated practice · no credits spent. Download notes before reloading.</p>
+        <a class="lp-watch" href="#demo">Mars demo</a>
+        <button data-cover="play"><span>Play campaign</span><i data-i="arrow"></i></button>
+      </div>
+    </div>
+  </section>
+  <section id="demo" aria-labelledby="demoTitle" class="lp-section">
+   <div class="lp-width lp-lab">
+    <div class="lp-demo-copy">
+     <div class="exp-bar"><div class="lp-live"><span aria-hidden="true"></span>Mars simulator</div>
+      <button data-cover="challenge"><i data-i="compass"></i>Guide me</button>
+     </div>
+     <h2 id="demoTitle">Rock or ice?</h2>
+     <p>Two sites. Nearly identical temperatures. Can your model tell them apart? Aim for 90% balanced accuracy and keep one credit and one power unit in reserve.</p>
+     <div id="demoChoices">
+       <div class="pw-label">Labeled sites <span>2 included</span></div>
+       <div class="sim-switches" id="samplePacks" role="group" aria-label="Extra labeled sites"></div>
+       <div class="pw-label">Sensors <span>1 power each</span></div>
+       <div class="sim-switches" id="sampleSensors" role="group" aria-label="Sensors"></div>
+       <label class="pw-model"><span>Model</span><select id="demoModel" aria-label="Simulator model"></select></label>
+       <div id="simBudget"></div>
+       <div class="sim-go"><button data-cover="simulate" id="simRun">Run simulation <i data-i="arrow"></i></button><button data-cover="cancel">Reset</button></div>
+     </div>
+    </div>
+    <div class="lp-specimens" id="demoBoard" aria-label="Rock and ice samples">
+      <div class="lp-instrument"><b>Validation sites</b><span id="demoMethod">Logistic regression</span></div>
+      <div class="lp-pair" id="demoPair"></div>
+      <div id="demoResult" aria-live="polite"></div>
+      <div id="demoMessage" role="status" aria-live="polite"></div>
+    </div>
+   </div>
+  </section>
+  <section id="missions" class="lp-section" aria-labelledby="missionTitle">
+    <div class="lp-width">
+     <div class="exp-atlas-head"><h2 id="missionTitle">Where to next?</h2><span id="expStatus"></span></div>
+     <div class="lp-atlas">
+      <div class="lp-window">
+        <div id="missionArt" data-painting="mars" aria-hidden="true"></div>
+        <div class="at-seal" id="missionSeal" aria-hidden="true"></div>
+        <div class="lp-coordinate">
+          <div class="at-place" aria-live="polite" aria-atomic="true">
+            <span id="missionNumber"></span><strong id="missionPlace">Ares Basin, Mars</strong>
+          </div>
+          <div class="at-turn">
+            <button type="button" data-turn="-1" aria-label="Previous mission"><i data-i="arrow"></i></button>
+            <button type="button" data-turn="1" aria-label="Next mission"><i data-i="arrow"></i></button>
+          </div>
+        </div>
+      </div>
+      <div id="missionRows"></div>
+     </div>
+    </div>
+  </section>
+  <section id="questions" aria-labelledby="faqTitle" class="lp-section">
+    <div class="lp-width lp-faq">
+     <h2 id="faqTitle">Field guide</h2>
+     <div class="lp-answers">
+      <details><summary>What makes a dataset useful?</summary><p>Start with the cases you expect the model to face. Does the sample cover their range of readings? Are both outcomes represented well enough to learn from? The three surveys in the data lab have the same size. Compare them with one model, then hold the data fixed and try another model. A higher score on one sample is evidence for that task, not a guarantee.</p></details>
+      <details><summary>How do credits and power work?</summary><p>You have 12 credits to buy labeled examples and sensors. The model and its inputs share 8 units of onboard power. To deploy a larger setup, pay one credit per extra unit at the final test. These are simulated costs. Training is free.</p></details>
+      <details><summary>Do I need to know Python?</summary><p>No. Pick a method by how it works, such as letting similar sites vote. You can also open the Python editor to see exactly what ran or write your own model.</p></details>
+      <details><summary>Is the model really training?</summary><p>Yes. Python and scikit-learn run in your browser. The missions use fictional datasets. Your model gets the training labels and the measurements you bought. It has to predict the labels for the other sites.</p></details>
+      <details><summary>How do I win?</summary><p>Stay within budget and reach the mission’s target on 300 separate test sites. Earn a reserve bonus by keeping at least one credit and one unit of onboard power spare. Your score averages how often you get each class right. On Mars, calling everything rock would earn 50%, even if most sites were rock.</p></details>
+      <details><summary>What happens if I run out of credits?</summary><p>You can still change models and train for free. Branch from a saved run to spend your remaining credits differently or start a new attempt with all 12. Your earlier attempts stay available.</p></details>
+      <details><summary>How can I explain a result?</summary><p>After training, open Field notes and choose a validation site. Record what you changed, what happened to the prediction and what you would try next. Download lab report saves a printable copy with your explanation, on this device.</p></details>
+      <details><summary>Can I play offline or in a classroom?</summary><p>Yes. The standalone game includes the Python runtime, artwork and all five missions. Open it in a current desktop browser. Progress stays in that browser, so use the same file location when you return. No account is needed.</p><a id="downloadGame" hidden download="LabelRush-Survey.html">Download the offline game</a></details>
+     </div>
+    </div>
+  </section>
+  <div class="lp-foot"><div class="lp-width">
+    <a class="lp-mark" href="#cover"><svg width="41" height="32" viewBox="0 0 46 36" fill="currentColor" aria-hidden="true"><path d="M1 22 15 0h10L11 22zM15 22 29 0h12L27 22zM1 26h41v8H1z"/></svg>LabelRush</a>
+    <button data-cover="help">How to play</button>
+    <button data-cover="play" class="lp-primary"><span>Start mission</span><i data-i="arrow"></i></button>
+  </div></div>
+  </div>
+  <dialog id="coverGuide" aria-labelledby="guideTitle">
+    <div class="lp-guide-head"><h2 id="guideTitle">How to play</h2><button aria-label="Close guide" data-cover="close"><i data-i="close"></i></button></div>
+    <ol class="at-steps">
+      <li><i data-i="map"></i><div><b>Inspect the data</b>Start in the data lab. Look for missing regions and scarce labels. In a mission, inspect packs before spending your 12 credits.</div></li>
+      <li><i data-i="flask"></i><div><b>Match a model to the pattern</b>Could a straight line separate the classes? Try a method, then look at where it draws the boundary in the lab.</div></li>
+      <li><i data-i="compare"></i><div><b>Compare two runs</b>Change one thing. Check the same 100 validation sites. Which mistakes did you fix? Did you make any new ones?</div></li>
+      <li><i data-i="target"></i><div><b>Test on 300 unseen sites</b>Pick a saved run. The test closes this attempt. You can branch from an earlier run to try another plan.</div></li>
+    </ol>
+    <div class="at-start"><a class="lp-primary" href="#lab">Open data lab<i data-i="arrow"></i></a>
+    <button data-cover="challenge"><i data-i="compass"></i>Quick challenge</button></div>
+  </dialog>
+  <dialog id="flight" aria-labelledby="flightTitle">
+    <div class="ft-top"><span><i data-i="compass"></i> Mars &nbsp; / &nbsp; Quick challenge</span>
+     <button id="ftClose" aria-label="Close challenge"><i data-i="close"></i></button>
+    </div>
+    <div id="flightBody"></div>
+  </dialog>
+  <noscript>Enable JavaScript to play LabelRush.</noscript>
+</main>
+
+<div id="fieldApp" hidden>
+    <a class="skip" href="#plan">Skip to mission controls</a>
+    <div id="mast">
+      <div class="sv-head">
+        <button data-cover="return" class="sv-logo" aria-label="LabelRush home"><svg aria-hidden="true" viewBox="0 0 46 36" width="42" height="34"><path fill="currentColor" d="M1 22 15 0h10L11 22zM15 22 29 0h12L27 22zM1 26h41v8H1z"/></svg>LabelRush</button>
+        <button data-do="missions" class="sv-mission"><span id="mission"></span><i data-i="down"></i></button>
+        <button data-cover="lab" class="sv-lab"><i data-i="flask"></i>Open data lab</button>
+        <button data-do="guide" class="sv-guide" aria-label="Field guide"><i data-i="book"></i><span>Field guide</span></button>
+        <button data-do="attempts" id="paths"><span id="attemptIndex"></span><i data-i="down"></i></button>
+        <button data-do="restart" class="sv-reset"><i data-i="reset"></i><span>New attempt</span><span>Restart</span></button>
+      </div>
+    </div>
+    <main id="main">
+     <div id="alert" role="alert" hidden></div>
+     <div id="survey">
+       <div id="paper" tabindex="-1">
+        <button class="sv-jump" data-survey="jump"></button>
+        <section id="brief" aria-label="Field report"></section>
+        <section id="evidence" aria-label="Validation evidence" hidden></section>
+        <section id="panel0" aria-label="Python lab" hidden>
+          <div class="sv-toolbar"><strong>solution.py</strong><button data-do="report">Field report</button><button data-survey="hideEditor">Close editor <i data-i="close"></i></button></div>
+          <div id="workbench">
+            <div class="bar workbar">
+              <button class="plain" id="methodBar" data-do="models">Change model</button
+              ><button class="plain runtime mobile" data-do="runtime"></button><span id="dirty"></span>
+              <button class="plain square" data-do="zoom" title="Expand editor" aria-label="Expand editor">
+                <i data-i="expand"></i>
+              </button>
+            </div>
+            <div class="codezone">
+              <textarea
+                spellcheck="false"
+                id="editor"
+                aria-label="Python source"
+                autocorrect="off"
+                autocomplete="off"
+                autocapitalize="off"
+              ></textarea>
+            </div>
+            <div class="bar varbar">
+              <button class="plain" data-do="data" id="inputsize"></button
+              ><button class="plain" data-do="docs"><i data-i="book"></i>Python inputs</button>
+            </div>
+          </div>
+          
+          
+          <pre id="editorLog" hidden class="sv-log"></pre><div id="editorRun"></div>
+        </section>
+       </div>
+       <div id="desk">
+        <div id="terminal" role="status" hidden></div>
+        <section id="plan" tabindex="-1" aria-label="Survey controls"></section>
+       </div>
+     </div>
+     <div class="sv-tools">
+       <button data-do="help"><i data-i="help"></i>How to play</button>
+       <button data-do="hint"><i data-i="bulb"></i>Clue</button>
+       <button data-do="files"><i data-i="download"></i>Files &amp; CSV</button>
+       <button data-do="duel"><i data-i="duel"></i>Budget duel</button>
+       <button data-do="runtime" class="runtime" id="runtime"></button>
+       <button data-do="save" id="saving"></button>
+       <button data-do="motion" id="motion"></button>
+     </div>
+    </main>
+    <section id="page" class="wrap" hidden></section>
+    <dialog id="full"></dialog>
+    <dialog id="modal" aria-labelledby="modal-heading"></dialog>
+    <div id="announce" class="sr" role="status"></div>
+    <div class="sr" id="editor-help">
+      Press Escape, then Tab or Shift plus Tab to leave the editor. Control or Command plus Enter runs
+      Python.
+    </div>
+    <input type="file" id="uploader" accept="text/csv,.csv" hidden />
+    </div>
+  </body>
+</html>

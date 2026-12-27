@@ -1,0 +1,147 @@
+.runTrend {
+  --trend-ink: #8ce2b0;
+  --trend-goal: #ff935d;
+  color: #b5b4b8;
+  font:
+    400 0.8rem/1.4 Inter,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.runTrend.mini {
+  flex: 0 1 152px;
+  min-width: 76px;
+  padding: 6px;
+}
+.summary:has(.runTrend) .runCaption {
+  min-width: 10.8rem;
+}
+.summary:has(.runTrend) .runCaption small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.summary:has(.runTrend) [data-do='history'] {
+  flex-shrink: 0;
+}
+.runTrend.detail {
+  padding: 8px 0;
+  margin-bottom: 4px;
+}
+.trendLegend,
+.trendLabels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.trendLegend b {
+  color: #f0eff3;
+  font-size: 0.9rem;
+}
+.trendLegend span::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  margin-right: 7px;
+  border-top: 1.5px dashed var(--trend-goal);
+  vertical-align: middle;
+}
+.trendLabels {
+  margin-left: 46px;
+}
+.trendPlot {
+  position: relative;
+  height: 30px;
+  isolation: isolate;
+}
+.runTrend.detail .trendPlot {
+  height: 84px;
+  margin: 18px 8px 11px 46px;
+  box-shadow:
+    0 -1px #ffffff14,
+    0 1px #ffffff14;
+}
+.trendScale {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 0;
+  transform: translateY(-50%);
+}
+.trendScale.floor {
+  top: 100%;
+}
+.trendPlot svg {
+  width: 100%;
+  height: 100%;
+  color: var(--trend-ink);
+  overflow: visible;
+  pointer-events: none;
+}
+.trendPlot polyline {
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.trendPlot polygon {
+  fill: currentColor;
+  opacity: 0.18;
+  mask-image: linear-gradient(#000, transparent);
+}
+.trendGoal {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px dashed var(--trend-goal);
+  opacity: 0.84;
+}
+.trendDot {
+  position: absolute;
+  width: 8px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: var(--trend-ink);
+  border: 1.5px solid var(--card, #1a1a1c);
+  border-radius: 50%;
+}
+.mini .trendDot {
+  width: 6px;
+  border-width: 1px;
+}
+.mini .trendPlot:has(.trendDot:nth-of-type(16)) .trendDot {
+  width: 4px;
+}
+.runTrend .trendPlot .trendDot.selected,
+.runTrend .trendPlot .trendDot:hover {
+  width: 10px;
+  background: #f8fff8;
+  box-shadow:
+    0 0 0 1.5px var(--trend-ink),
+    0 0 0 5px #8ce2b025;
+  z-index: 1;
+}
+@media (min-width: 1181px) and (max-width: 1400px) {
+  .summary:has(.runTrend) {
+    gap: 12px;
+  }
+  .summary:has(.runTrend) .trials {
+    gap: 6px;
+  }
+  .summary:has(.runTrend) .trial {
+    padding-inline: 8px;
+    gap: 7px;
+  }
+}
+@media (max-width: 1180px) {
+  .runTrend.mini {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.quiet) .trendPlot svg {
+    animation: trendDraw 250ms ease-out;
+  }
+}
+@keyframes trendDraw {
+  from {
+    clip-path: inset(-3px 100% -3px -3px);
+  }
+  to {
+    clip-path: inset(-3px -3px -3px -3px);
+  }
+}

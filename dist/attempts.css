@@ -1,0 +1,246 @@
+/* Saved paths and validation comparisons */
+#modal :is(.path-list, .path-reset, .path-compare) {
+  font-variant-numeric: tabular-nums;
+}
+.path-warning {
+  color: var(--gold);
+}
+.path-card,
+.path-reset > div:first-child,
+.path-side {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: var(--recess);
+  line-height: 1.5;
+}
+.path-reset > div:first-child,
+.path-heading,
+.path-actions,
+.path-topline,
+.path-delta,
+.path-key,
+.path-classes > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  justify-content: space-between;
+}
+.path-reset > div:first-child {
+  color: var(--soft);
+  font-size: 0.9rem;
+  justify-content: flex-start;
+}
+.path-reset svg,
+.path-reset b,
+.path-card.is-current h3,
+.path-topline button {
+  color: var(--gold);
+}
+.path-card + .path-card {
+  margin-top: 12px;
+}
+.path-card.is-current {
+  background: linear-gradient(110deg, #ff824814, transparent), var(--recess);
+  border-color: #ff955d77;
+}
+.path-heading {
+  font-size: 0.88rem;
+  margin-bottom: 5px;
+}
+.path-heading h3 {
+  margin: 0;
+  font: 800 1.05rem/1.45 var(--title);
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+.path-current {
+  font: 400 0.76rem/1 var(--mono);
+  margin-left: 6px;
+  color: var(--soft);
+  letter-spacing: normal;
+}
+.path-summary {
+  font-size: 0.9rem;
+}
+.path-card small,
+.path-side small,
+.path-topline span,
+.path-key,
+.path-delta span {
+  display: block;
+  color: var(--soft);
+  font-size: 0.81rem;
+}
+.path-actions {
+  margin-top: 12px;
+  justify-content: flex-start;
+}
+#modal .path-actions button {
+  font-size: 0.85rem;
+  margin: 0;
+}
+#modal .path-actions button:not(.plain) {
+  padding-inline: 12px;
+}
+.path-topline {
+  margin: -8px 0 6px;
+}
+.path-pair,
+.path-classes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.path-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+.path-side select {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  margin-bottom: 10px;
+  background: var(--card);
+  font: 700 0.88rem/1.3 var(--title);
+}
+.path-side strong {
+  margin-top: auto;
+  padding-top: 8px;
+  font: 775 1.8rem/1 var(--title);
+  letter-spacing: -0.035em;
+}
+.path-side + .path-side strong {
+  color: var(--gold);
+}
+.path-delta {
+  margin: 12px 0;
+  font-size: 0.94rem;
+}
+.path-grid {
+  display: grid;
+  grid-template-columns: repeat(25, 1fr);
+  gap: 3px;
+}
+.path-grid i,
+.path-key span:before {
+  display: inline-block;
+  border-radius: 2px;
+  height: 10px;
+  background: var(--dot);
+}
+.path-key {
+  display: flex;
+  column-gap: 18px;
+  margin: 10px 0 14px;
+  justify-content: flex-start;
+}
+.path-key span:before {
+  content: '';
+  width: 10px;
+  margin-right: 5px;
+}
+.path-report [data-mark='fixed'] {
+  --dot: var(--mint);
+}
+.path-report [data-mark='new'] {
+  --dot: var(--gold);
+}
+.path-report [data-mark='stillWrong'] {
+  --dot: repeating-linear-gradient(130deg, #6f6057 0 3px, #c3aba0 3px 4px);
+}
+.path-report [data-mark='stillCorrect'] {
+  --dot: #47474f;
+}
+.path-classes {
+  margin-block: 10px;
+  font-size: 0.88rem;
+}
+.path-classes > div {
+  border-top: 1px solid var(--line);
+  padding-block: 8px;
+}
+.path-report details {
+  font-size: 0.85rem;
+}
+.path-report details summary {
+  padding: 10px 0;
+  cursor: pointer;
+}
+.path-report ul {
+  list-style: none;
+  padding: 0;
+}
+#modal .path-report li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  padding: 6px 0;
+  margin: 0;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 540px) {
+  .path-heading h3,
+  .path-side b {
+    font-size: 0.91rem;
+  }
+  .path-heading,
+  .path-summary,
+  .path-delta {
+    font-size: 0.81rem;
+  }
+  .path-card,
+  .path-reset > div:first-child {
+    padding: 12px;
+  }
+  .path-side {
+    padding: 9px;
+  }
+  .path-side strong {
+    font-size: 1.45rem;
+  }
+  .path-side small,
+  .path-current {
+    font-size: 0.74rem;
+  }
+  .path-pair,
+  .path-actions {
+    gap: 6px;
+  }
+  .path-key {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .path-grid {
+    grid-template-columns: repeat(20, 1fr);
+  }
+  #modal .path-actions button {
+    font-size: 0.79rem;
+    gap: 4px;
+  }
+  .path-actions button svg {
+    display: none;
+  }
+  .path-side select {
+    font-size: 0.77rem;
+    padding-inline: 3px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .path-report {
+    animation: path-show 220ms ease-out;
+  }
+  .quiet .path-report {
+    animation: none;
+  }
+  @keyframes path-show {
+    from {
+      opacity: 0.45;
+      transform: translateY(3px);
+    }
+  }
+}

@@ -1,0 +1,146 @@
+/* Reuse the printed expedition palette at each decision point. */
+#landing .lp-pitch > p {text-wrap:balance;max-width:25.65em}
+#landing .lp-nav [data-cover=challenge] {gap:6px}
+#landing .lp-nav [data-cover=challenge] svg {width:19px;color:#91381c}
+#landing .lp-nav [data-cover=challenge]:hover svg {transform:rotate(38deg)}
+#landing .lp-start .lp-primary {box-shadow:0 3px 0 #09251b,0 6px 12px #812f1018}
+#landing .lp-start .lp-primary:active {box-shadow:0 1px 0 #09251b;transform:translateY(2px)}
+#landing #cover .lp-watch:hover {text-decoration:underline;text-underline-offset:5px}
+#landing .lp-start .lp-primary svg {color:#ffd771}
+#landing .lp-start .lp-primary:focus-visible {outline-color:#933f1f}
+#landing .lp-foot .lp-primary:focus-visible {outline-color:white}
+#landing .lp-answers summary:after {color:#804425}
+#landing .lp-answers details[open] summary {color:#176247}
+#landing .lp-answers details[open] p {color:#284939}
+#landing .lp-answers summary:hover {color:#953d1f}
+/* A short guide that mirrors the four stages of the campaign. */
+body:has(#coverGuide[open]) {overflow:hidden}
+#landing #coverGuide {width:min(604px,94vw);max-width:94vw;max-height:92dvh;padding:0;overscroll-behavior:contain}
+#landing #coverGuide .lp-guide-head {padding:20px 25px 15px 32px;position:sticky;top:0;background:#f8f6e8;border-bottom:1px solid #bec7b7;z-index:1}
+#landing .lp-guide-head h2 {font-size:clamp(28px,3vw,36px)}
+#landing .lp-guide-head button {width:44px}
+#landing #coverGuide .at-steps {padding:0 32px;margin:0;list-style:none}
+#landing #coverGuide .at-steps li {display:grid;grid-template-columns:37px minmax(0,1fr);gap:17px;margin:0;padding:16px 0;font-size:15px;line-height:1.45;color:#334e42}
+#landing #coverGuide .at-steps li+li {border-top:1px dashed #bbcab8}
+#landing #coverGuide .at-steps b {display:block;font-size:18px;line-height:1.34;color:#13352d;letter-spacing:-.03em;margin:0 0 4px}
+#landing .at-steps svg {width:37px;height:37px;padding:7px;border-radius:50%;background:#dfebd8;color:#17543c;margin-top:3px}
+#landing .at-steps li:last-child svg {background:#ffe5a0;color:#7a3618}
+#landing #coverGuide .at-start {display:flex;align-items:center;gap:12px 25px;padding:19px 32px 22px;flex-wrap:wrap;border-top:1px solid #bec7b7}
+#landing #coverGuide .at-start button {font-size:16px}
+#landing .at-start [data-cover=challenge] {text-decoration:underline;text-underline-offset:4px}
+#landing .at-start [data-cover=challenge] svg {width:20px}
+/* Normalized readings share an identical 0–1 scale for each sample. */
+#landing .lp-sample .at-reading {flex-wrap:wrap;row-gap:5px;margin:9px 0 12px;line-height:1.25}
+#landing .lp-sample .at-reading span {--dye:#206047;background:#dae1d1;position:relative;display:block;width:100%;height:5px;border-radius:1px}
+#landing .lp-sample .at-reading span:before {content:'';position:absolute;inset:0 auto 0 0;width:var(--reading);border-radius:1px;background:var(--dye)}
+#landing .lp-sample .at-reading span:after {content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#f8f6e882 calc(10% - 1px) 10%)}
+#landing .lp-sample .at-reading:nth-of-type(even) span {--dye:#2c7366}
+#landing .lp-sample .at-reading b {font-variant-numeric:tabular-nums}
+#landing .lp-sample .lp-outcome {margin-top:7px}
+#landing #demoBoard:has(.lp-score) .lp-sample img {width:clamp(96px,8.5vw,154px);margin-block:7px}
+#landing #demoBoard:has(.lp-score) .lp-pair {margin-block:12px}
+#landing #demoBoard:has(.lp-score) .at-reading {margin:8px 0}
+#landing #demoBoard:has(.lp-score) .lp-instrument {padding-bottom:11px}
+#landing #demoBoard:has(.lp-score) #demoMessage {margin-top:13px}
+#landing #demoMessage .at-verdict {display:inline-flex;align-items:center;gap:5px;vertical-align:bottom}
+#landing #demoMessage .at-pass {color:#126140}
+#landing #demoMessage .at-rethink {color:#973b1f}
+#landing .at-verdict svg {width:17px;height:20px}
+#landing .sim-switches button[aria-pressed=true] {box-shadow:0 2px 0 #754420}
+#landing #demoChoices #simRun:enabled:hover svg {transform:translateX(4px)}
+/* Mission selection */
+#landing #missions {padding-top:clamp(48px,5.25vw,96px)}
+#landing #missions .lp-atlas {margin-top:clamp(26px,3vw,58px);gap:clamp(25px,5vw,84px)}
+#landing #missions .exp-atlas-head h2 {font-size:clamp(36px,4.2vw,68px)}
+#landing #expStatus,#landing #expStatus span {display:flex;align-items:center;gap:6px}
+#landing #expStatus {font:670 clamp(14px,1vw,17px)/1.4 var(--lp-font);gap:12px;letter-spacing:-.01em;flex-wrap:wrap}
+#landing #expStatus span+span {border-left:1px solid #bfcbbe;padding-left:12px}
+#landing #expStatus svg {width:19px;height:19px;color:#176041}
+#landing #expStatus span+span svg {color:#a44920}
+#landing .at-seal {width:clamp(70px,7vw,107px);position:absolute;left:5%;top:5%;aspect-ratio:1;filter:drop-shadow(0 3px 5px #11180f34)}
+#landing .at-seal svg {width:100%;height:auto}
+#landing #missions .lp-coordinate {display:flex;align-items:center;justify-content:space-between;gap:7px;padding:80px 5% 5%;background:linear-gradient(transparent,#0b201f47 23%,#051918ed)}
+#landing .at-place span {font:400 13px/1.3 var(--mono);letter-spacing:.07em;color:#ffdf89;text-transform:uppercase}
+#landing .at-place strong {display:block;font:765 clamp(21px,2.1vw,33px)/1.15 var(--lp-font);color:#fff8e4;letter-spacing:-.038em;margin-top:4px}
+#landing .at-turn {display:flex;gap:8px}
+#landing .at-turn button {width:45px;height:45px;border:1px solid #fff9e0ac;flex:none;border-radius:50%;color:#fff9e0;background:#0b211f40}
+#landing .at-turn button:first-child svg {transform:rotate(180deg)}
+#landing .at-turn svg {width:22px}
+#landing .at-turn button:hover,#landing .at-turn button:focus-visible {color:#13352d;background:#fff9e0}
+#landing .at-turn button:focus-visible {outline-color:#ffdc7f;outline-offset:2px}
+#landing #missions .lp-choice {padding:clamp(16px,1.42vw,25px) 5px clamp(16px,1.42vw,25px) 0;gap:16px}
+#landing #missions .lp-choice>span:first-child {color:#547164;font-size:14px}
+#landing #missions .lp-choice[aria-pressed=true]>span:first-child {color:#913a18}
+#landing #missions .lp-choice[aria-pressed=true] {color:#10372e;padding-bottom:10px}
+#landing #missions .lp-row[data-selected=true] {border-top:2px solid #133b30}
+#landing #missions .lp-choice>svg:last-child {width:21px}
+#landing #missions .lp-choice[aria-pressed=true]>svg {color:#913a18}
+#landing #missions .lp-world-detail {margin-left:33px;padding-bottom:20px}
+#landing #missions .lp-world-detail p {line-height:1.46;max-width:41ch}
+#landing #missions .lp-world-detail p b {color:#1e503f;font-weight:745}
+#landing #missions .exp-skill {display:flex;align-items:center;gap:7px;margin:10px 0 0;color:#8b3719;font:715 clamp(14px,1.05vw,17px)/1.4 var(--lp-font)}
+#landing #missions .exp-skill svg {width:19px}
+#landing #missions .lp-text-link {background:#143c30;color:#fff9e6;font-size:16px;border-radius:6px;padding:12px 19px;margin-top:17px;text-decoration:none}
+#landing #missions .lp-text-link svg {color:#ffdc7f}
+#landing #missions .lp-text-link:hover {background:#205942}
+@media(min-width:761px) and (max-width:1000px){
+  #landing .lp-pitch > p {max-width:40vw}
+  #landing .lp-nav [data-cover=challenge] svg {display:none}
+  #landing #missions .lp-atlas {gap:3.75%}
+  #landing #missions .lp-choice {gap:9px;font-size:19px}
+  #landing #missions .lp-world-detail {margin-left:26px}
+  #landing .at-place strong {font-size:19px}
+  #landing .at-turn {gap:4px}
+  #landing #demoBoard {padding-inline:13px}
+}
+@media(max-width:760px){
+  #landing .lp-menu {margin-right:0}
+  #landing #cover {padding-bottom:clamp(314px,82vw,512px)}
+  #landing #missions .lp-atlas {display:block;margin-top:19px}
+  #landing #missions .exp-atlas-head h2 {font-size:clamp(27px,7.9vw,50px)}
+  #landing #missions .lp-window {margin-bottom:13px;aspect-ratio:1.65}
+  #landing .at-seal {width:clamp(55px,14vw,85px);top:7%}
+  #landing .at-place span {font-size:11.5px}
+  #landing .at-place strong {font-size:clamp(17px,4.6vw,24px)}
+  #landing .at-turn {gap:5px}
+  #landing .at-turn button {width:43px;height:44px}
+  #landing #expStatus {font-size:13px;gap:9px}
+  #landing #expStatus span+span {padding-left:9px}
+  #landing #expStatus svg {width:17px}
+  #landing #missions .lp-choice {gap:12px}
+  #landing #missions .lp-world-detail {margin-left:29px}
+  #landing #missions .lp-world-detail p {font-size:15px}
+  #landing #missions .lp-text-link {margin-top:13px}
+  #landing #coverGuide .lp-guide-head {padding:12px 13px 10px 21px}
+  #landing #coverGuide .at-steps {padding-inline:19px}
+  #landing #coverGuide .at-steps li {font-size:14px;grid-template-columns:29px 1fr;gap:12px;padding:12px 0}
+  #landing #coverGuide .at-steps b {font-size:16px}
+  #landing .at-steps svg {width:29px;height:29px;padding:5px}
+  #landing #coverGuide .at-start {padding:14px 19px;gap:7px 15px;justify-content:center}
+  #landing #coverGuide .at-start button {font-size:14px;min-height:44px}
+  #landing .lp-pitch > p {text-wrap:pretty;max-width:27em}
+  #landing .lp-nav [data-cover=challenge] svg {display:none}
+}
+@media(max-width:460px),(min-width:761px) and (max-width:1000px) {
+  #landing .lp-sample .at-reading span {margin-top:5px}
+}
+@media(max-width:380px){
+  #landing #missions .lp-choice {font-size:18px;gap:8px}
+  #landing #missions .lp-world-detail {margin-left:25px}
+  #landing #demoBoard {padding-inline:13px}
+}
+#modal .finish .sv-land,#modal .missionrow .scene {position:relative}
+#modal .finish .sv-land>svg,#modal .missionrow .scene>svg {position:absolute;filter:drop-shadow(0 3px 4px #0e201f60);display:block;height:auto;max-height:none;pointer-events:none}
+#modal .finish .sv-land>svg {width:min(60%,88px);right:10%;top:50%;translate:0 -50%}
+#modal .missionrow .scene>svg {width:min(64%,51px);right:6%;bottom:8%}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.quiet) #modal .finish .sv-land>svg {animation:at-press .46s cubic-bezier(.15,.83,.3,1) .13s backwards}
+  html:not(.quiet) #landing #activeWorld {animation:ink-in .27s ease-out}
+  html:not(.quiet) #landing .at-seal svg {animation:at-press .4s cubic-bezier(.15,.83,.3,1)}
+  html:not(.quiet) #landing .at-steps li {animation:ink-in .33s ease-out both}
+  html:not(.quiet) #landing .at-steps li:nth-child(2) {animation-delay:.045s}
+  html:not(.quiet) #landing .at-steps li:nth-child(3) {animation-delay:.09s}
+  html:not(.quiet) #landing .at-steps li:nth-child(4) {animation-delay:.135s}
+}
+@keyframes at-press {from {transform:scale(1.09) rotate(-8deg);opacity:.2}to {transform:none;opacity:1}}
+

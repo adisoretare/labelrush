@@ -1,0 +1,257 @@
+/* The planning shortcut sits beside the budget instead of adding a new step. */
+#plan .pw-head button.cd-open {
+  min-height: 40px;
+  padding: 6px 11px;
+  color: var(--sun);
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+#plan .pw-head button.cd-open:hover {
+  background: var(--sun);
+  color: var(--ink);
+  border-color: var(--sun);
+}
+#modal:has(.cd-desk) {
+  width: min(840px, calc(100vw - 24px));
+  --inset: clamp(12px, 3vw, 22px);
+}
+#modal:has(.cd-desk) .dlghead {
+  padding-block: 8px;
+  margin-bottom: 12px;
+}
+#modal .cd-desk button {
+  margin: 0;
+  padding-inline: 12px;
+}
+#modal .cd-desk select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  font-size: 14px;
+  padding: 6px 8px;
+  border-color: var(--rule);
+}
+.cd-switch, .cd-filters, .cd-packs, .cd-chart, .cd-feature {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#modal .cd-switch button[aria-pressed='true'] {
+  color: #fffef7;
+  background: var(--pine);
+  border-color: var(--pine);
+}
+.cd-key, .cd-card > span, .cd-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cd-key {
+  margin: 14px 0 7px;
+  gap: 5px 16px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.cd-key strong:first-child, .cd-count b:first-child, #modal .cd-scroll td.cd-class-0 {
+  color: var(--rock);
+}
+.cd-key strong + strong, .cd-count b + b, #modal .cd-scroll td.cd-class-1 {
+  color: var(--mint);
+}
+.cd-key strong::before, .cd-count b:first-child::before, .cd-count b:last-child::after {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+}
+.cd-key strong + strong::before, .cd-count b:last-child::after {
+  border-radius: 50%;
+}
+.cd-count b:last-child::after {
+  margin: 0 0 0 6px;
+}
+.cd-key span {
+  margin-left: auto;
+  color: var(--soft);
+  font-size: 13px;
+}
+.cd-packs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#modal .cd-packs button.cd-card {
+  display: block;
+  min-width: 0;
+  padding: 10px 12px;
+}
+#modal .cd-packs .cd-card[aria-pressed='true'] {
+  background: var(--active);
+  border-color: var(--pine);
+  box-shadow: inset 0 0 0 1px var(--pine);
+}
+.cd-card small {
+  font: 650 12px/1.3 var(--title);
+}
+.cd-split {
+  margin: 8px 0 3px;
+  height: 7px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--rock);
+}
+.cd-split i {
+  margin-left: auto;
+  background: var(--mint);
+  height: 100%;
+}
+.cd-count {
+  font: 500 15px/1.3 var(--mono);
+}
+.cd-card .cd-area {
+  justify-content: flex-start;
+  margin-top: 6px;
+  font: 670 13px/1.3 var(--title);
+}
+.cd-area > span {
+  display: grid;
+  grid-template-columns: repeat(4, 6px);
+  grid-auto-rows: 6px;
+  gap: 1px;
+}
+.cd-area i {
+  background: #d7ddcf;
+}
+.cd-area .cd-filled {
+  background: var(--pine);
+}
+.cd-feature, .cd-chart {
+  align-items: center;
+  gap: 10px 20px;
+}
+.cd-feature {
+  margin: 13px 0 8px;
+  border-top: 1px solid var(--rule);
+  padding-top: 11px;
+}
+.cd-explain, .cd-actions, #modal .cd-tip p {
+  margin: 7px 0 0;
+  color: var(--soft);
+  font: 570 14px/1.42 var(--title);
+}
+.cd-desk label {
+  font: 740 14px/1.3 var(--title);
+}
+.cd-chart table {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 3px;
+}
+#modal .cd-chart :is(th,td) {
+  position: static;
+  background: var(--recess);
+  border: none;
+  border-radius: 4px;
+  text-align: center;
+  white-space: normal;
+  padding: 5px;
+  font: 720 13px/1.22 var(--title);
+}
+#modal .cd-chart td {
+  font: 500 17px/1.3 var(--mono);
+}
+#modal .cd-chart td.cd-low {
+  background: #ffddc6;
+  color: #8d331b;
+}
+#modal .cd-chart td.cd-high {
+  background: #15533d;
+  color: white;
+}
+#modal .cd-chart td small {
+  display: block;
+  font: 630 13px/1.35 var(--title);
+  color: inherit;
+}
+.cd-actions {
+  border-top: 1px solid var(--rule);
+  margin-top: 13px;
+  padding-top: 12px;
+  flex-wrap: wrap;
+}
+.cd-actions span {
+  margin-right: auto;
+  flex: 1 1 180px;
+}
+.cd-scroll {
+  overflow: auto;
+  margin-top: 14px;
+}
+#modal .cd-scroll th {
+  position: sticky;
+  left: 0;
+  top: auto;
+}
+#modal .cd-scroll td {
+  font-size: 13px;
+}
+.cd-filters {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  margin-top: 18px;
+}
+@media (min-width: 686px) and (max-height: 760px) {
+  #modal:has(.cd-desk) {
+    padding-bottom: 12px;
+  }
+  #modal:has(.cd-desk) .dlghead {
+    margin-bottom: 8px;
+    padding-block: 4px;
+  }
+  .cd-feature, .cd-actions {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+  .cd-key {
+    margin-top: 9px;
+  }
+}
+@media (max-width: 685px) {
+  .cd-packs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cd-chart, .cd-feature {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .cd-tip {
+    margin-top: 10px;
+  }
+  .cd-key span {
+    margin-left: 0;
+  }
+}
+@media (max-width: 480px) {
+  #modal .cd-switch button svg {
+    display: none;
+  }
+  #modal .cd-switch button, #modal .cd-packs button.cd-card {
+    padding-inline: 7px;
+    font-size: 14px;
+  }
+  .cd-filters {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 390px), (min-width: 981px) and (max-width: 1120px) {
+  #plan .pw-head button.cd-open {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+  #plan .pw-head button.cd-open svg {
+    display: none;
+  }
+}
