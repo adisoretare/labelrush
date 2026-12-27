@@ -15,7 +15,7 @@ Python and scikit-learn run inside the browser. There's no server, no account an
 
 ## Play it
 
-**On the web.** Open the link in this page's About panel. The first training run takes longest, because Python has to start.
+**On the web.** [labelrush.vercel.app](https://labelrush.vercel.app). The first training run takes longest, because Python has to start.
 
 **On your computer.** You need Python 3.10 or later and Chrome.
 
@@ -37,7 +37,7 @@ Six worlds. Mars, Reef, Forest, Factory and Moon each break a rule that worked i
 | --- | --- |
 | `dist` | The game. `quest.js` runs the expeditions and `quest-why.js` explains each wrong call |
 | `teacher` | Lesson guide, worksheet, paper version, classroom pilot and an offline marking page |
-| `media` | Screenshots and a 60-second film |
+| `media` | Screenshots and a short film |
 
 Answers for teachers aren't in this repository. Neither are the test scripts, because they contain the winning plans.
 
@@ -51,4 +51,4 @@ Automated checks play every world and recount each result. We tested in Chrome o
 
 Every person, place and reading in the game is invented. The models and their results are real.
 
-AI tools helped with design, code, writing, testing and artwork. Pyodide, scikit-learn, NumPy, SciPy and the fonts keep their own licenses, in `dist/notices`, `dist/vendor` and `dist/assets`.
+AI tools helped with design, code, writing, testing and artwork. The film has an AI narrator, [Kokoro](https://github.com/hexgrad/kokoro), and its instruments are from FluidR3 GM. Pyodide, scikit-learn, NumPy, SciPy and the fonts keep their own licenses, in `dist/notices`, `dist/vendor` and `dist/assets`.
